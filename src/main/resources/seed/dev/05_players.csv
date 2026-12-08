@@ -1,0 +1,301 @@
+player_code,first_name,last_name,display_name,date_of_birth,dob_confidence,gender,nationality_iso3,secondary_nationality_iso3,position_code,height_cm,is_retired,verification_status
+P0001,Oluwaseun,Adebanjo,Oluwaseun Adebanjo,2009-04-27,EXACT,MALE,NGA,,RB,170,false,MOCK
+P0002,Khadim,Sow,Khadim Sow,2009-04-27,EXACT,MALE,SEN,,ST,186,false,UNVERIFIED
+P0003,Gideon,Osei,Gideon Osei,1998-02-17,EXACT,MALE,GHA,,RW,185,false,VERIFIED
+P0004,Wilfried,Zahui,Wilfried,2008-10-23,EXACT,MALE,CIV,CMR,SS,178,false,MOCK
+P0005,Mohamed,Mansouri,Mohamed Mansouri,1997-10-31,EXACT,MALE,MAR,CIV,LM,175,false,MOCK
+P0006,Sherif,Hegazy,Sherif Hegazy,1996-02-15,EXACT,MALE,EGY,,LB,190,false,MOCK
+P0007,Islam,Feghouli,Islam Feghouli,1999-11-11,EXACT,MALE,DZA,,CB,190,false,MOCK
+P0008,Yassine,Rabhi,Yassine Rabhi,2002-12-01,EXACT,MALE,TUN,,CM,181,false,UNVERIFIED
+P0009,Yannick,Choupo,Yannick Choupo,2001-03-25,EXACT,MALE,CMR,,LB,178,false,MOCK
+P0010,Kamohelo,Dolly,Kamohelo Dolly,2009-09-10,EXACT,MALE,ZAF,,AM,186,false,MOCK
+P0011,Oluwaseun,Danjuma,Oluwaseun Danjuma,1993-09-09,EXACT,MALE,NGA,,GK,188,false,MOCK
+P0012,Ibrahima,Cissé,Ibrahima Cissé,2005-11-14,EXACT,MALE,SEN,DZA,CM,176,false,VERIFIED
+P0013,Ernest,Acheampong,Ernest Acheampong,2002-05-06,EXACT,MALE,GHA,,CB,199,false,MOCK
+P0014,Aya,Doumbia,Aya Doumbia,2009-09-12,EXACT,MALE,CIV,,AM,179,false,MOCK
+P0015,Mohamed,Rguibi,Mohamed Rguibi,1993-01-16,EXACT,MALE,MAR,,RW,178,false,VERIFIED
+P0016,Sameh,Soliman,Sameh Soliman,1995-10-31,EXACT,MALE,EGY,CIV,RM,180,false,MOCK
+P0017,Oussama,Belaïli,Oussama Belaïli,2004-03-22,EXACT,MALE,DZA,,GK,196,false,MOCK
+P0018,Taha,Abdi,Taha Abdi,2003-08-13,EXACT,MALE,TUN,,AM,171,false,MOCK
+P0019,Christian,Etoa,Christian Etoa,1996-06-18,EXACT,MALE,CMR,,SS,173,false,UNVERIFIED
+P0020,Themba,Tau,Themba Tau,2009-10-19,EXACT,MALE,ZAF,,AM,190,false,MOCK
+P0021,Suleiman,Mustapha,Suleiman Mustapha,1988-04-05,EXACT,MALE,NGA,,GK,180,true,MOCK
+P0022,Souleymane,Camara,Souleymane Camara,2005-06-27,EXACT,MALE,SEN,,GK,190,false,MOCK
+P0023,Abdul,Quaye,Abdul,2006-10-01,EXACT,MALE,GHA,,RM,168,false,VERIFIED
+P0024,Jean-Marc,Gnamien,Jean-Marc Gnamien,1996-03-14,EXACT,MALE,CIV,,ST,175,false,UNVERIFIED
+P0025,Abdelkarim,Bouazza,Abdelkarim Bouazza,1994-01-16,EXACT,MALE,MAR,,GK,188,false,UNVERIFIED
+P0026,Mostafa,Gomaa,Mostafa Gomaa,1999-10-17,EXACT,MALE,EGY,,AM,185,false,MOCK
+P0027,Abdelkader,Guedioura,Abdelkader Guedioura,2004-01-23,EXACT,MALE,DZA,,DM,181,false,MOCK
+P0028,Ellyes,Jebali,Ellyes Jebali,2001-03-02,EXACT,MALE,TUN,,DM,186,false,UNVERIFIED
+P0029,Vincent,Ngamaleu,Vincent Ngamaleu,2004-02-09,EXACT,MALE,CMR,,GK,182,false,MOCK
+P0030,Siphiwe,Mokwena,Siphiwe Mokwena,2008-04-29,EXACT,MALE,ZAF,,RB,177,false,MOCK
+P0031,Emeka,Ike,Emeka Ike,2009-09-30,EXACT,MALE,NGA,,RM,175,false,MOCK
+P0032,Alioune,Ba,Alioune Ba,2009-02-15,YEAR_ONLY,MALE,SEN,,RWB,167,false,MOCK
+P0033,Kofi,Annan,Kofi Annan,1998-08-14,EXACT,MALE,GHA,,ST,190,false,MOCK
+P0034,Max,Ouattara,Max Ouattara,2002-06-16,EXACT,MALE,CIV,,CM,172,false,MOCK
+P0035,Mohamed,Bouazza,Mohamed Bouazza,2007-03-24,EXACT,MALE,MAR,,LB,166,false,VERIFIED
+P0036,Tarek,Abdelrahman,Tarek Abdelrahman,1993-09-19,EXACT,MALE,EGY,,CB,198,false,MOCK
+P0037,Islam,Mahrezi,Islam Mahrezi,,UNKNOWN,MALE,DZA,,DM,181,false,MOCK
+P0038,Bassem,Laidouni,Bassem Laidouni,2002-10-25,EXACT,MALE,TUN,,LM,167,false,MOCK
+P0039,Segun,Chukwu,Segun Chukwu,2009-10-11,EXACT,MALE,CMR,,GK,193,false,MOCK
+P0040,Lebo,Tau,Lebo Tau,2006-09-28,EXACT,MALE,ZAF,,GK,199,false,MOCK
+P0041,Segun,Chukwu,Segun Chukwu,2009-03-10,EXACT,MALE,NGA,,CB,187,false,VERIFIED
+P0042,Pape,Gueye,Pape Gueye,2005-10-12,EXACT,MALE,SEN,,LM,179,false,MOCK
+P0043,Yaw,Baffoe,Yaw Baffoe,1994-05-10,EXACT,MALE,GHA,,GK,190,false,VERIFIED
+P0044,Mamadou,Yeo,Mamadou Yeo,1995-04-26,EXACT,MALE,CIV,,CB,190,false,MOCK
+P0045,Youssef,Khalladi,Youssef Khalladi,1997-04-24,EXACT,MALE,MAR,,CM,183,false,MOCK
+P0046,Hossam,Hegazy,Hossam Hegazy,2007-04-11,EXACT,MALE,EGY,,CB,184,false,UNVERIFIED
+P0047,Abdelkader,Chafai,Abdelkader Chafai,2005-10-11,EXACT,MALE,DZA,,LW,170,false,MOCK
+P0048,Bassem,Bedoui,Bassem Bedoui,2009-11-25,EXACT,MALE,TUN,,CB,200,false,MOCK
+P0049,Clinton,Bassogog,Clinton Bassogog,2009-02-08,EXACT,MALE,CMR,,ST,170,false,UNVERIFIED
+P0050,Hlompho,Mahlatsi,Hlompho Mahlatsi,1997-11-28,EXACT,MALE,ZAF,,LWB,183,false,MOCK
+P0051,Chukwuemeka,Igwe,Chukwuemeka Igwe,1999-10-09,EXACT,MALE,NGA,,DM,190,false,MOCK
+P0052,Kofffi,Diaby,Kofffi Diaby,,UNKNOWN,MALE,CIV,,LM,180,false,UNVERIFIED
+P0053,Benjamin,Agyemang,Benjamin Agyemang,2000-10-25,EXACT,MALE,GHA,,RB,169,false,MOCK
+P0054,Mamadou,Ouattara,Mamadou Ouattara,1997-12-27,EXACT,MALE,CIV,,LB,166,false,MOCK
+P0055,Imad,El Idrissi,Imad El Idrissi,2001-10-08,EXACT,MALE,MAR,,LWB,190,false,UNVERIFIED
+P0056,Omar,Soliman,Omar Soliman,1994-06-17,YEAR_ONLY,MALE,EGY,,RM,166,false,MOCK
+P0057,Fouad,Guedioura,Fouad Guedioura,1997-12-31,EXACT,MALE,DZA,,LM,172,false,MOCK
+P0058,Saif,Kasraoui,Saif Kasraoui,2005-02-05,EXACT,MALE,TUN,,AM,190,false,MOCK
+P0059,Vincent,Etoa,Vincent Etoa,1996-03-08,EXACT,MALE,CMR,,RWB,166,false,MOCK
+P0060,Keagan,Radebe,Keagan Radebe,1998-04-10,EXACT,MALE,ZAF,,AM,179,false,MOCK
+P0061,Danladi,Ike,Danladi Ike,2003-02-03,EXACT,MALE,NGA,,LM,183,false,MOCK
+P0062,Boubacar,Diop,Boubacar Diop,2001-06-12,EXACT,MALE,SEN,,LW,167,false,UNVERIFIED
+P0063,Samuel,Addo,Samuel Addo,1998-01-15,EXACT,MALE,GHA,,RW,183,false,MOCK
+P0064,Ousmane,Angban,Ousmane Angban,1999-09-01,EXACT,MALE,CIV,,RB,167,false,MOCK
+P0065,Yassine,Khalladi,Yassine Khalladi,1997-12-27,EXACT,MALE,MAR,,LM,176,false,UNVERIFIED
+P0066,Mahmoud,Hassan,Mahmoud Hassan,1999-12-20,EXACT,MALE,EGY,,LB,176,false,MOCK
+P0067,Rachid,Halliche,Rachid Halliche,1999-10-30,EXACT,MALE,DZA,,CM,182,false,MOCK
+P0068,Youssef,Souissi,Youssef Souissi,2000-12-21,EXACT,MALE,TUN,,LWB,184,false,VERIFIED
+P0069,Francis,Songo,Francis Songo,1999-10-13,YEAR_ONLY,MALE,CMR,,,170,false,MOCK
+P0070,Teboho,Hlongwane,Teboho Hlongwane,2009-08-11,EXACT,MALE,ZAF,,LW,184,false,MOCK
+P0071,Ibrahim,Danjuma,Ibrahim Danjuma,2003-04-28,EXACT,MALE,NGA,,AM,168,false,MOCK
+P0072,Serigne,Diop,Serigne Diop,2000-12-14,EXACT,MALE,SEN,,DM,182,false,MOCK
+P0073,Kelvin,Mensah,Kelvin Mensah,2005-10-15,EXACT,MALE,GHA,,CB,186,false,MOCK
+P0074,Lacina,Dosso,Lacina Dosso,2000-08-26,EXACT,MALE,CIV,,RW,189,false,VERIFIED
+P0075,Yassine,El Idrissi,Yassine El Idrissi,2008-09-14,EXACT,MALE,MAR,,CM,172,false,MOCK
+P0076,Khaled,Farag,Khaled,2006-01-07,EXACT,MALE,EGY,,GK,183,false,MOCK
+P0077,Amine,Halliche,Amine Halliche,2007-12-22,EXACT,MALE,DZA,,ST,190,false,MOCK
+P0078,Franck,Dossso,Franck Dossso,2006-10-04,EXACT,MALE,CIV,,CM,165,false,UNVERIFIED
+P0079,Bryan,Songo,Bryan Songo,1997-04-22,EXACT,MALE,CMR,,SS,186,false,VERIFIED
+P0080,Njabulo,Mahlangu,Njabulo Mahlangu,2003-09-23,EXACT,MALE,ZAF,,LW,171,false,MOCK
+P0081,Wale,Adeyemi,Wale Adeyemi,1996-01-31,EXACT,MALE,NGA,SEN,RWB,181,false,MOCK
+P0082,Mamadou,Ba,Mamadou Ba,1998-10-02,EXACT,MALE,SEN,,DM,179,false,MOCK
+P0083,Emmanuel,Frimpong,Emmanuel Frimpong,2003-04-20,EXACT,MALE,GHA,,LM,185,false,MOCK
+P0084,Abdoul,N'Guessan,Abdoul N'Guessan,,UNKNOWN,MALE,CIV,,LB,169,false,MOCK
+P0085,Hamza,Benali,Hamza Benali,2003-03-15,EXACT,MALE,MAR,,ST,178,false,UNVERIFIED
+P0086,Walid,Nabil,Walid Nabil,2000-09-22,EXACT,MALE,EGY,,DM,166,false,MOCK
+P0087,Bilal,Boulaya,Bilal,2004-10-13,EXACT,MALE,DZA,,RB,168,false,UNVERIFIED
+P0088,Hamza,Chaalali,Hamza Chaalali,2005-08-18,EXACT,MALE,TUN,,SS,177,false,UNVERIFIED
+P0089,Olivier,Mbom,Olivier Mbom,2004-04-18,EXACT,MALE,CMR,,CM,168,false,MOCK
+P0090,Bongani,Mabaso,Bongani Mabaso,1992-05-07,EXACT,MALE,ZAF,,LM,171,false,UNVERIFIED
+P0091,Emeka,Lawal,Emeka Lawal,1997-07-05,EXACT,MALE,NGA,,GK,190,false,MOCK
+P0092,Mamadou,Seck,Mamadou Seck,2000-12-16,EXACT,MALE,SEN,,RB,170,false,MOCK
+P0093,Kwabena,Appiah,Kwabena Appiah,1998-02-17,EXACT,MALE,GHA,,CM,178,false,VERIFIED
+P0094,Koffi,Angban,Koffi Angban,2004-02-13,EXACT,MALE,CIV,,LB,184,false,MOCK
+P0095,Mohamed,Lahlou,Mohamed Lahlou,2000-12-26,EXACT,MALE,MAR,,CB,195,false,MOCK
+P0096,Omar,Fathy,Omar Fathy,,UNKNOWN,MALE,EGY,,CB,189,false,MOCK
+P0097,Islam,Mahrezi,Islam Mahrezi,1993-11-19,EXACT,MALE,DZA,,RWB,184,false,MOCK
+P0098,Anice,Abdi,Anice,1996-04-06,EXACT,MALE,TUN,EGY,CM,189,false,UNVERIFIED
+P0099,Ibrahima,Cisse,Ibrahima Cisse,2005-11-13,EXACT,MALE,SEN,,CM,173,false,UNVERIFIED
+P0100,Percy,Ndlovu,Percy,2003-07-17,EXACT,MALE,ZAF,,DM,186,false,MOCK
+P0101,Wale,Yakubu,Wale Yakubu,2004-01-23,EXACT,MALE,NGA,,CM,181,false,MOCK
+P0102,Khadim,Thiam,Khadim Thiam,1998-06-23,EXACT,MALE,SEN,,RW,166,false,MOCK
+P0103,Kojo,Mensah,Kojo Mensah,1999-01-13,EXACT,MALE,GHA,,RW,189,false,MOCK
+P0104,Abdoul,Coulibaly,Abdoul Coulibaly,2003-07-10,EXACT,MALE,CIV,,GK,181,false,MOCK
+P0105,Othmane,Hajji,Othmane Hajji,2008-07-18,EXACT,MALE,MAR,,CB,181,false,MOCK
+P0106,Tarek,Nabil,Tarek Nabil,2001-01-18,EXACT,MALE,EGY,,AM,165,false,UNVERIFIED
+P0107,Riyad,Brahimi,Riyad,2007-02-23,EXACT,MALE,DZA,,LW,170,false,UNVERIFIED
+P0108,Saif,Jaziri,Saif Jaziri,2001-02-19,EXACT,MALE,TUN,,CB,200,false,MOCK
+P0109,Eric,Ngadeu,Eric Ngadeu,2009-07-09,EXACT,MALE,CMR,,RB,183,false,MOCK
+P0110,Njabulo,Tshabalala,Njabulo Tshabalala,2007-05-04,EXACT,MALE,ZAF,,LB,182,false,MOCK
+P0111,Musa,Nwachukwu,Musa Nwachukwu,2003-09-10,EXACT,MALE,NGA,,GK,183,false,MOCK
+P0112,Issa,Ndiaye,Issa Ndiaye,2007-10-15,EXACT,MALE,SEN,,GK,196,false,MOCK
+P0113,Abdul,Acheampong,Abdul Acheampong,2004-08-01,EXACT,MALE,GHA,CIV,CM,173,false,MOCK
+P0114,Franck,Kone,Franck Kone,2000-12-20,EXACT,MALE,CIV,TUN,CM,175,false,UNVERIFIED
+P0115,Khalid,Khalladi,Khalid Khalladi,2006-03-29,EXACT,MALE,MAR,NGA,LWB,180,false,UNVERIFIED
+P0116,Sameh,Gomaa,Sameh Gomaa,2008-08-05,EXACT,MALE,EGY,,LW,174,false,MOCK
+P0117,Yacine,Sayoud,Yacine,2004-01-09,EXACT,MALE,DZA,,RM,184,false,MOCK
+P0118,Yassine,Abdi,Yassine Abdi,2006-11-19,EXACT,MALE,TUN,,LWB,181,false,UNVERIFIED
+P0119,Christian,Moukandjo,Christian Moukandjo,2000-05-21,EXACT,MALE,CMR,,DM,183,false,MOCK
+P0120,Andile,Mabaso,Andile Mabaso,1999-12-31,EXACT,MALE,ZAF,,AM,178,false,MOCK
+P0121,Adebayo,Okafor,Adebayo Okafor,1994-07-18,EXACT,MALE,NGA,,CB,187,false,MOCK
+P0122,Souleymane,Sow,Souleymane Sow,1999-04-17,EXACT,MALE,SEN,,RM,182,false,MOCK
+P0123,Kelvin,Addo,Kelvin Addo,2001-03-04,EXACT,MALE,GHA,,AM,173,false,MOCK
+P0124,Lacina,Bamba,Lacina Bamba,2009-07-20,EXACT,MALE,CIV,,ST,190,false,VERIFIED
+P0125,Adil,Alaoui,Adil Alaoui,1998-07-20,EXACT,MALE,MAR,,DM,170,false,UNVERIFIED
+P0126,Khaled,Abdelrahman,Khaled Abdelrahman,2004-08-21,EXACT,MALE,EGY,,RB,178,false,MOCK
+P0127,Mehdi,Bentaleb,Mehdi Bentaleb,2003-06-27,EXACT,MALE,DZA,,SS,190,false,MOCK
+P0128,Hamza,Skhiri,Hamza Skhiri,2004-11-30,EXACT,MALE,TUN,,AM,190,false,MOCK
+P0129,Martin,Moukandjo,Martin,2007-07-12,EXACT,MALE,CMR,,SS,171,false,MOCK
+P0130,Jean,Songo,Jean Songo,2009-06-21,EXACT,MALE,ZAF,,CM,178,false,UNVERIFIED
+P0131,Femi,Abiodun,Femi Abiodun,2001-04-23,EXACT,MALE,NGA,,GK,188,false,MOCK
+P0132,Babacar,Kane,Babacar Kane,,UNKNOWN,MALE,SEN,,CM,190,false,MOCK
+P0133,Richmond,Agyemang,Richmond Agyemang,2002-06-18,EXACT,MALE,GHA,,AM,185,false,UNVERIFIED
+P0134,Koffi,Diaby,Koffi Diaby,2005-03-03,EXACT,MALE,CIV,,LM,168,false,MOCK
+P0135,Othmane,Benali,Othmane Benali,1998-07-23,EXACT,MALE,MAR,,CB,181,false,MOCK
+P0136,Islam,Nabil,Islam Nabil,2003-04-06,YEAR_ONLY,MALE,EGY,,,168,false,UNVERIFIED
+P0137,Rachid,Slimani,Rachid,2001-05-25,EXACT,MALE,DZA,,AM,185,false,UNVERIFIED
+P0138,Saber,Meriah,Saber Meriah,2009-03-12,EXACT,MALE,TUN,,RW,185,false,MOCK
+P0139,Christian,Oyongo,Christian Oyongo,2001-08-18,EXACT,MALE,CMR,EGY,RWB,185,false,UNVERIFIED
+P0140,Lebo,Mashaba,Lebo Mashaba,2003-12-20,EXACT,MALE,ZAF,,RWB,187,false,MOCK
+P0141,Suleiman,Danjuma,Suleiman Danjuma,2001-04-02,EXACT,MALE,NGA,,RB,185,false,MOCK
+P0142,Demba,Thiam,Demba Thiam,2002-09-21,EXACT,MALE,SEN,,LWB,170,false,MOCK
+P0143,Joseph,Frimpong,Joseph Frimpong,1997-06-30,EXACT,MALE,GHA,MAR,RM,179,false,MOCK
+P0144,Serge,Yeo,Serge Yeo,2000-07-13,EXACT,MALE,CIV,,AM,177,false,MOCK
+P0145,Walid,Rguibi,Walid Rguibi,2002-10-16,EXACT,MALE,MAR,,RM,186,false,MOCK
+P0146,Amr,Hamdy,Amr Hamdy,2004-09-24,EXACT,MALE,EGY,,RB,179,false,MOCK
+P0147,Oussama,Guedioura,Oussama Guedioura,2002-05-25,EXACT,MALE,DZA,,SS,168,false,MOCK
+P0148,Mohamed,Dhaouadi,Mohamed Dhaouadi,2008-10-21,EXACT,MALE,TUN,,LWB,171,false,MOCK
+P0149,Martin,Ganago,Martin,1995-12-29,EXACT,MALE,CMR,,RB,171,false,MOCK
+P0150,Sibusiso,Williams,Sibusiso,2009-07-21,EXACT,MALE,ZAF,,DM,188,false,MOCK
+P0151,Kelechi,Eze,Kelechi Eze,2006-02-04,EXACT,MALE,NGA,,DM,189,false,UNVERIFIED
+P0152,Ibrahima,Ndiaye,Ibrahima Ndiaye,1999-04-01,EXACT,MALE,SEN,,AM,177,false,MOCK
+P0153,Kofi,Asante,Kofi Asante,2006-04-27,EXACT,MALE,GHA,,RW,184,false,MOCK
+P0154,Abdoul,Bamba,Abdoul,1998-11-04,EXACT,MALE,CIV,,LWB,168,false,MOCK
+P0155,Rachid,Khalladi,Rachid Khalladi,2006-05-09,EXACT,MALE,MAR,,LB,183,false,MOCK
+P0156,Hossam,Abdelrahman,Hossam Abdelrahman,2003-01-28,EXACT,MALE,EGY,,RW,183,false,MOCK
+P0157,Youcef,Slimani,Youcef Slimani,2000-04-07,EXACT,MALE,DZA,,LW,167,false,MOCK
+P0158,Saif,Chikhaoui,Saif Chikhaoui,1990-02-23,YEAR_ONLY,MALE,TUN,,DM,174,true,MOCK
+P0159,Martin,Ngamaleu,Martin Ngamaleu,2003-04-20,EXACT,MALE,CMR,,CM,169,false,MOCK
+P0160,Thabo,Khune,Thabo Khune,,UNKNOWN,MALE,ZAF,,GK,200,false,MOCK
+P0161,Suleiman,Chukwu,Suleiman Chukwu,2004-10-14,EXACT,MALE,NGA,,LB,190,false,MOCK
+P0162,Ousmane,Sow,Ousmane Sow,1996-06-01,EXACT,MALE,SEN,,DM,173,false,MOCK
+P0163,Mohammed,Tetteh,Mohammed Tetteh,2009-10-06,EXACT,MALE,GHA,,AM,189,false,MOCK
+P0164,Yao,N'Guessan,Yao N'Guessan,2005-10-10,EXACT,MALE,CIV,,RW,183,false,UNVERIFIED
+P0165,Mehdi,Alaoui,Mehdi,2009-01-09,EXACT,MALE,MAR,,LM,184,false,VERIFIED
+P0166,Ibrahim,Younes,Ibrahim Younes,2006-03-08,EXACT,MALE,EGY,,RB,185,false,MOCK
+P0167,Riyad,Chafai,Riyad Chafai,2003-09-02,EXACT,MALE,DZA,,GK,181,false,MOCK
+P0168,Mohamed,Rabhi,Mohamed Rabhi,1998-10-10,EXACT,MALE,TUN,,CM,182,false,MOCK
+P0169,Andre-Frank,Oyongo,Andre-Frank,2001-12-30,EXACT,MALE,CMR,,RM,187,false,MOCK
+P0170,Percy,Radebe,Percy Radebe,2000-06-26,EXACT,MALE,ZAF,,GK,184,false,MOCK
+P0171,Chijioke,Okonkwo,Chijioke Okonkwo,2002-04-26,EXACT,MALE,NGA,,DM,165,false,MOCK
+P0172,Moussa,Diatta,Moussa Diatta,2004-02-25,EXACT,MALE,SEN,,RW,174,false,MOCK
+P0173,Richmond,Amponsah,Richmond Amponsah,1997-07-21,EXACT,MALE,GHA,,RB,179,false,UNVERIFIED
+P0174,Franck,Dosso,Franck Dosso,2006-10-28,EXACT,MALE,CIV,,CM,177,false,UNVERIFIED
+P0175,Anas,Ouazzani,Anas Ouazzani,1998-11-27,EXACT,MALE,MAR,,SS,188,false,VERIFIED
+P0176,Mohamed,Hassan,Mohamed Hassan,2009-03-01,EXACT,MALE,EGY,,LWB,172,false,UNVERIFIED
+P0177,Oussama,Bennacer,Oussama Bennacer,1994-09-06,EXACT,MALE,DZA,,LW,188,false,MOCK
+P0178,Ellyes,Hosni,Ellyes Hosni,2006-11-23,EXACT,MALE,TUN,,GK,194,false,MOCK
+P0179,Joel,Aboubakar,Joel Aboubakar,,UNKNOWN,MALE,CMR,,,169,false,UNVERIFIED
+P0180,Itumeleng,Furman,Itumeleng Furman,2004-04-28,EXACT,MALE,ZAF,,GK,187,false,MOCK
+P0181,Segun,Okonkwo,Segun,1998-06-11,EXACT,MALE,NGA,,CM,179,false,MOCK
+P0182,Lamine,Diatta,Lamine,1997-08-23,EXACT,MALE,SEN,,CM,190,false,MOCK
+P0183,Kwame,Annan,Kwame Annan,2005-02-13,EXACT,MALE,GHA,,LB,177,false,UNVERIFIED
+P0184,Jean-Marc,Ouattara,Jean-Marc Ouattara,2002-06-26,EXACT,MALE,CIV,,DM,180,false,MOCK
+P0185,Karim,El Idrissi,Karim El Idrissi,2009-02-09,EXACT,MALE,MAR,,LM,173,false,MOCK
+P0186,Mahmoud,Gaber,Mahmoud Gaber,2006-06-23,EXACT,MALE,EGY,,LWB,165,false,MOCK
+P0187,Bilal,Benzaia,Bilal Benzaia,1994-09-29,EXACT,MALE,DZA,,LB,186,false,MOCK
+P0188,Naim,Chaalali,Naim Chaalali,2005-12-17,EXACT,MALE,TUN,,LW,184,false,MOCK
+P0189,Bryan,Ganago,Bryan Ganago,2003-01-08,EXACT,MALE,CMR,,LWB,188,false,MOCK
+P0190,Andile,Tshabalala,Andile Tshabalala,2007-04-18,EXACT,MALE,ZAF,,LB,178,false,MOCK
+P0191,Femi,Okonkwo,Femi Okonkwo,2000-01-01,EXACT,MALE,NGA,ZAF,GK,189,false,MOCK
+P0192,Khadim,Faye,Khadim Faye,,UNKNOWN,MALE,SEN,,CB,195,false,MOCK
+P0193,Kofi,Amponsah,Kofi Amponsah,2007-09-24,EXACT,MALE,GHA,,AM,166,false,VERIFIED
+P0194,Aya,Kacou,Aya Kacou,2004-09-03,EXACT,MALE,CIV,,LM,190,false,MOCK
+P0195,Mohamed,Hajji,Mohamed Hajji,2009-10-25,EXACT,MALE,MAR,,DM,170,false,MOCK
+P0196,Hesham,Abdelaziz,Hesham Abdelaziz,2003-01-28,EXACT,MALE,EGY,,AM,187,false,VERIFIED
+P0197,Nabil,Benzaia,Nabil Benzaia,2007-01-20,EXACT,MALE,DZA,,ST,190,false,MOCK
+P0198,Saber,Bedoui,Saber Bedoui,2002-09-07,EXACT,MALE,TUN,,AM,176,false,MOCK
+P0199,Nouhou,Ngamaleu,Nouhou Ngamaleu,2004-09-27,EXACT,MALE,CMR,,RWB,177,false,MOCK
+P0200,Andile,Ndlovu,Andile Ndlovu,2002-02-02,EXACT,MALE,ZAF,,AM,180,false,MOCK
+P0201,Chukwuemeka,Balogun,Chukwuemeka Balogun,1993-05-24,EXACT,MALE,NGA,,GK,200,false,MOCK
+P0202,El Hadji,Mbaye,El Hadji,1993-08-05,EXACT,MALE,SEN,CIV,LM,168,false,MOCK
+P0203,Ernest,Acheampong,Ernest Acheampong,2003-12-22,EXACT,MALE,GHA,,RW,174,false,MOCK
+P0204,Didier,Angban,Didier Angban,2008-01-19,EXACT,MALE,CIV,TUN,RB,184,false,MOCK
+P0205,Karim,Rguibi,Karim,2009-08-06,EXACT,MALE,MAR,,GK,193,false,MOCK
+P0206,Ahmed,Soliman,Ahmed Soliman,1999-11-17,EXACT,MALE,EGY,,LW,184,false,MOCK
+P0207,Adem,Slimani,Adem Slimani,2006-06-23,EXACT,MALE,DZA,,RW,173,false,MOCK
+P0208,Ali,Chikhaoui,Ali,2002-07-10,EXACT,MALE,TUN,,ST,186,false,MOCK
+P0209,Nouhou,Mbella,Nouhou Mbella,,UNKNOWN,MALE,CMR,,AM,187,false,VERIFIED
+P0210,Dean,Tau,Dean Tau,2001-12-03,EXACT,MALE,ZAF,,LWB,185,false,MOCK
+P0211,Uche,Aliyu,Uche Aliyu,2000-02-10,EXACT,MALE,NGA,,CM,180,false,MOCK
+P0212,Babacar,Ndiaye,Babacar Ndiaye,2001-11-14,EXACT,MALE,SEN,,RW,170,false,MOCK
+P0213,Mohammed,Boateng,Mohammed Boateng,2000-11-15,EXACT,MALE,GHA,,RB,186,false,VERIFIED
+P0214,Aya,Angban,Aya,1999-01-06,EXACT,MALE,CIV,,CB,191,false,MOCK
+P0215,Walid,Bensaid,Walid Bensaid,2008-10-18,EXACT,MALE,MAR,,AM,173,false,MOCK
+P0216,Mostafa,Shehata,Mostafa Shehata,2004-12-27,EXACT,MALE,EGY,,CM,180,false,UNVERIFIED
+P0217,Nabil,Brahimi,Nabil Brahimi,2000-03-09,EXACT,MALE,DZA,,RM,177,false,MOCK
+P0218,Youssef,Laidouni,Youssef Laidouni,1999-06-28,EXACT,MALE,TUN,,LM,172,false,MOCK
+P0219,Clinton,Ngadeu,Clinton Ngadeu,2001-05-12,EXACT,MALE,CMR,,LB,174,false,MOCK
+P0220,Itumeleng,Furman,Itumeleng,2004-07-17,EXACT,MALE,ZAF,,CB,192,false,MOCK
+P0221,Yusuf,Adebanjo,Yusuf Adebanjo,1999-08-01,EXACT,MALE,NGA,,ST,185,false,MOCK
+P0222,Souleymane,Thiam,Souleymane Thiam,2005-12-31,EXACT,MALE,SEN,,AM,174,false,UNVERIFIED
+P0223,Fatawu,Annan,Fatawu Annan,2000-01-09,EXACT,MALE,GHA,,CM,186,false,UNVERIFIED
+P0224,Didier,Ouattara,Didier Ouattara,2009-01-24,EXACT,MALE,CIV,,RM,169,false,MOCK
+P0225,Achraf,Rguibi,Achraf,1999-04-29,EXACT,MALE,MAR,CMR,LW,168,false,MOCK
+P0226,Tarek,Fathy,Tarek Fathy,1998-10-23,EXACT,MALE,EGY,,LM,169,false,MOCK
+P0227,Martin,Ngamaleu,Martin Ngamaleu,2007-03-23,EXACT,MALE,DZA,,DM,181,false,VERIFIED
+P0228,Wahbi,Skhiri,Wahbi,2009-04-12,EXACT,MALE,TUN,,LW,179,false,UNVERIFIED
+P0229,Jean,Songo,Jean Songo,1992-10-01,EXACT,MALE,CMR,,DM,190,false,MOCK
+P0230,Bongani,Mokwena,Bongani Mokwena,2006-11-24,EXACT,MALE,ZAF,,LM,168,false,MOCK
+P0231,Adebayo,Mustapha,Adebayo Mustapha,2004-12-18,EXACT,MALE,NGA,,RM,174,false,MOCK
+P0232,Serigne,Thiam,Serigne,1997-09-19,EXACT,MALE,SEN,,RW,188,false,MOCK
+P0233,Kwabena,Asante,Kwabena Asante,1996-02-06,EXACT,MALE,GHA,,LW,178,false,UNVERIFIED
+P0234,Didier,Diomande,Didier Diomande,2000-09-14,EXACT,MALE,CIV,,RWB,184,false,MOCK
+P0235,Ayoub,Amrani,Ayoub Amrani,2001-08-27,EXACT,MALE,MAR,,GK,193,false,MOCK
+P0236,Mohamed,El Sayed,Mohamed El Sayed,1993-06-15,EXACT,MALE,EGY,,CM,182,false,UNVERIFIED
+P0237,Adem,Bennacer,Adem Bennacer,2000-08-06,EXACT,MALE,DZA,,CM,177,false,MOCK
+P0238,Seifeddine,Souissi,Seifeddine Souissi,2004-01-20,EXACT,MALE,TUN,,LWB,188,false,VERIFIED
+P0239,Clinton,Bassogog,Clinton,1999-06-30,EXACT,MALE,CMR,,LW,172,false,MOCK
+P0240,Itumeleng,Mahlangu,Itumeleng Mahlangu,1990-09-19,EXACT,MALE,ZAF,,RW,182,false,VERIFIED
+P0241,Musa,Adebanjo,Musa Adebanjo,2004-07-05,EXACT,MALE,NGA,,CB,185,false,UNVERIFIED
+P0242,Cheikh,Sow,Cheikh Sow,1999-04-21,EXACT,MALE,SEN,,LB,176,false,UNVERIFIED
+P0243,Kwame,Boateng,Kwame Boateng,2005-10-26,EXACT,MALE,GHA,,AM,187,false,MOCK
+P0244,Cedric,Toure,Cedric,1997-07-22,EXACT,MALE,CIV,,GK,183,false,MOCK
+P0245,Rachid,Khalladi,Rachid Khalladi,1997-04-28,EXACT,MALE,MAR,TUN,LB,190,false,MOCK
+P0246,Ibrahim,Shehata,Ibrahim Shehata,2008-10-04,EXACT,MALE,EGY,,LWB,186,false,UNVERIFIED
+P0247,Oussama,Belaïli,Oussama Belaïli,1995-05-25,EXACT,MALE,DZA,,GK,195,false,VERIFIED
+P0248,Wahbi,Bedoui,Wahbi Bedoui,1999-11-29,EXACT,MALE,TUN,,CB,182,false,MOCK
+P0249,Pierre,Kunde,Pierre Kunde,2001-08-12,EXACT,MALE,CMR,,AM,178,false,MOCK
+P0250,Teboho,Khune,Teboho Khune,2009-05-23,EXACT,MALE,ZAF,,AM,171,false,UNVERIFIED
+P0251,Danladi,Adebanjo,Danladi Adebanjo,1997-01-31,EXACT,MALE,NGA,,CM,189,false,UNVERIFIED
+P0252,Serigne,Gueye,Serigne Gueye,2004-11-02,EXACT,MALE,SEN,CMR,LW,183,false,MOCK
+P0253,Isaac,Adjei,Isaac Adjei,1992-07-07,YEAR_ONLY,MALE,GHA,,LWB,179,false,MOCK
+P0254,Abdoul,Ouattara,Abdoul Ouattara,2006-08-08,EXACT,MALE,CIV,TUN,RB,166,false,MOCK
+P0255,Ayoub,Moutaouakil,Ayoub Moutaouakil,2007-10-24,EXACT,MALE,MAR,,RWB,182,false,MOCK
+P0256,Adil,Alaoui,Adil Alaoui,1993-08-21,EXACT,MALE,EGY,,RWB,184,false,MOCK
+P0257,Farouk,Bennacer,Farouk,2004-04-02,EXACT,MALE,DZA,,ST,189,false,MOCK
+P0258,Ellyes,Jaziri,Ellyes Jaziri,1995-10-29,EXACT,MALE,TUN,SEN,RM,165,false,MOCK
+P0259,André,Aboubakar,André Aboubakar,2007-05-20,EXACT,MALE,CMR,,RW,179,false,MOCK
+P0260,Sibusiso,Mabaso,Sibusiso Mabaso,2001-10-27,EXACT,MALE,ZAF,NGA,CM,190,false,MOCK
+P0261,Ifeanyi,Lawal,Ifeanyi Lawal,1999-08-27,EXACT,MALE,NGA,,RWB,176,false,MOCK
+P0262,Demba,Ndiaye,Demba Ndiaye,2003-06-02,EXACT,MALE,SEN,,AM,175,false,MOCK
+P0263,Mohammed,Agyemang,Mohammed Agyemang,2003-01-30,EXACT,MALE,GHA,,LM,177,false,MOCK
+P0264,Lacina,Ouattara,Lacina Ouattara,2001-09-26,EXACT,MALE,CIV,,RWB,175,false,MOCK
+P0265,Rachid,Benali,Rachid,2000-08-03,EXACT,MALE,MAR,,CM,184,false,MOCK
+P0266,Mahmoud,El Sayed,Mahmoud El Sayed,2000-05-30,EXACT,MALE,EGY,,LB,166,false,MOCK
+P0267,Rachid,Bentaleb,Rachid Bentaleb,1998-09-23,EXACT,MALE,DZA,,LWB,178,false,UNVERIFIED
+P0268,Ali,Khazri,Ali Khazri,1999-10-30,EXACT,MALE,TUN,,RW,183,false,MOCK
+P0269,André,Ekambi,André Ekambi,2003-09-23,EXACT,MALE,CMR,,ST,169,false,MOCK
+P0270,Andile,Dlamini,Andile Dlamini,2001-03-03,EXACT,MALE,ZAF,,SS,184,false,VERIFIED
+P0271,Musa,Igwe,Musa Igwe,1999-09-12,EXACT,MALE,NGA,,DM,173,false,MOCK
+P0272,Khadim,Dieng,Khadim Dieng,2003-08-06,EXACT,MALE,SEN,,CB,190,false,VERIFIED
+P0273,Nana,Addo,Nana Addo,2002-07-11,EXACT,MALE,GHA,,ST,188,false,MOCK
+P0274,Souleymane,Yeo,Souleymane Yeo,2000-11-03,EXACT,MALE,CIV,,SS,175,false,MOCK
+P0275,Mehdi,Ouazzani,Mehdi Ouazzani,1998-05-19,EXACT,MALE,MAR,,AM,178,false,VERIFIED
+P0276,Walid,Nabil,Walid Nabil,1998-03-27,EXACT,MALE,EGY,,AM,175,false,MOCK
+P0277,Fouad,Atal,Fouad Atal,2000-02-18,EXACT,MALE,DZA,,DM,169,false,UNVERIFIED
+P0278,Khhalid,Khalladi,Khhalid Khalladi,2006-03-19,EXACT,MALE,MAR,,LWB,170,false,VERIFIED
+P0279,Yannick,Ekambi,Yannick Ekambi,1989-03-10,EXACT,MALE,CMR,,DM,189,false,UNVERIFIED
+P0280,Ronwen,Dlamini,Ronwen Dlamini,2001-09-26,EXACT,MALE,ZAF,,AM,180,false,UNVERIFIED
+P0281,Chijioke,Nwachukwu,Chijioke Nwachukwu,2002-01-01,EXACT,MALE,NGA,,CB,189,false,MOCK
+P0282,Modou,Fall,Modou Fall,1996-05-04,EXACT,MALE,SEN,,RWB,172,false,MOCK
+P0283,Isaac,Acheampong,Isaac,2000-02-29,EXACT,MALE,GHA,,RM,178,false,MOCK
+P0284,Lacina,Ouattara,Lacina Ouattara,2006-09-12,EXACT,MALE,CIV,,RW,180,false,UNVERIFIED
+P0285,Mehdi,Mansouri,Mehdi Mansouri,2003-08-06,EXACT,MALE,MAR,,GK,188,false,MOCK
+P0286,Omar,Shehata,Omar Shehata,2004-05-11,EXACT,MALE,EGY,,LB,183,false,MOCK
+P0287,Bilal,Feghouli,Bilal Feghouli,2002-11-30,EXACT,MALE,DZA,,AM,183,false,UNVERIFIED
+P0288,Wahbi,Laidouni,Wahbi Laidouni,1995-11-09,EXACT,MALE,TUN,,RB,170,false,MOCK
+P0289,Joel,Fai,Joel Fai,2007-07-15,EXACT,MALE,CMR,ZAF,CB,197,false,MOCK
+P0290,Keagan,Nange,Keagan Nange,2002-04-06,EXACT,MALE,ZAF,,CM,181,false,VERIFIED
+P0291,Yusuf,Aliyu,Yusuf Aliyu,2006-04-30,EXACT,MALE,NGA,,AM,182,false,MOCK
+P0292,Cheikh,Diop,Cheikh Diop,2006-10-29,EXACT,MALE,SEN,,CB,185,false,MOCK
+P0293,Kofi,Appiah,Kofi Appiah,1996-05-19,EXACT,MALE,GHA,,DM,190,false,MOCK
+P0294,Cedric,Diaby,Cedric Diaby,1999-09-22,EXACT,MALE,CIV,,DM,181,false,MOCK
+P0295,Othmane,Bouazza,Othmane Bouazza,2003-06-09,EXACT,MALE,MAR,,RB,165,false,MOCK
+P0296,Mohamed,Nabil,Mohamed Nabil,2003-12-24,EXACT,MALE,EGY,,DM,172,false,MOCK
+P0297,Rachid,Zeffane,Rachid Zeffane,1999-06-21,EXACT,MALE,DZA,,CM,169,false,UNVERIFIED
+P0298,Bassem,Souissi,Bassem Souissi,2005-04-07,EXACT,MALE,TUN,,RM,186,false,UNVERIFIED
+P0299,Clinton,Bassogog,Clinton Bassogog,2005-04-14,EXACT,MALE,CMR,,RW,183,false,MOCK
+P0300,Dean,Mahlatsi,Dean,2002-06-20,EXACT,MALE,ZAF,,AM,190,false,UNVERIFIED

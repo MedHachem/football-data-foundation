@@ -1,0 +1,9 @@
+competition_code,name,short_name,type,country_iso3,confederation,tier,verification_status
+EGY-PL,Egyptian Premier League,EPL,LEAGUE,EGY,CAF,1,MOCK
+MAR-BOT,Botola Pro,Botola,LEAGUE,MAR,CAF,1,MOCK
+NGA-NPFL,Nigeria Professional Football League,NPFL,LEAGUE,NGA,CAF,1,VERIFIED
+ZAF-PSL,South African Premiership,PSL,LEAGUE,ZAF,CAF,1,UNVERIFIED
+GHA-PL,Ghana Premier League,GPL,LEAGUE,GHA,CAF,1,MOCK
+CAF-CL,CAF Champions League,CAF CL,CONTINENTAL_CLUB,,CAF,1,MOCK
+CAF-CC,CAF Confederation Cup,CAF CC,CONTINENTAL_CLUB,,CAF,2,MOCK
+AFCON,Africa Cup of Nations,AFCON,CONTINENTAL_NATIONAL,,CAF,,MOCK

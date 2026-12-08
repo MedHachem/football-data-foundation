@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/football_data_dev}
+    username: ${DATABASE_USERNAME:football_dev}
+    password: ${DATABASE_PASSWORD:football_dev}
+  jpa:
+    show-sql: ${SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  seed:
+    mock-data:
+      # Dev-profile-only switch. Even within the dev profile this must be true
+      # for DevDataSeeder to run - set it to false locally if you want a clean,
+      # empty dev schema (e.g. to test progressive import of real records).
+      enabled: ${SEED_MOCK_DATA:true}
+      location: classpath:seed/dev
+      force-reseed: ${SEED_FORCE_RESEED:false}
+
+logging:
+  level:
+    com.afrifootball.datafoundation: debug

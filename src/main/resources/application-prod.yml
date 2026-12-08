@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    # Deliberately no local defaults: prod must fail fast at startup if these
+    # are not supplied via environment/secret manager, rather than silently
+    # falling back to a localhost/dev-looking connection.
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+  jpa:
+    show-sql: false
+
+app:
+  seed:
+    mock-data:
+      enabled: false # hard override - mock data must never load under this profile
+
+logging:
+  level:
+    com.afrifootball.datafoundation: info

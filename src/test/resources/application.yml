@@ -1,0 +1,21 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        generate_statistics: true
+
+# No "dev" or "prod" profile active in plain tests: DevDataSeeder and the
+# ProdSyntheticDataGuard are both profile-gated and therefore do not run here.
+# Tests that need the dev seeder active it explicitly with @ActiveProfiles("dev")
+# (see AbstractIntegrationTest).
+
+logging:
+  level:
+    com.afrifootball.datafoundation: debug
+    org.testcontainers: info
+    # generate_statistics above logs a summary after every Hibernate session closes -
+    # useful noise in a single debugging run, just noise across the whole suite.
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: warn

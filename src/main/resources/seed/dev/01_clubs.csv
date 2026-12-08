@@ -1,0 +1,31 @@
+club_code,name,short_name,country_iso3,city,founded_year,is_active,verification_status
+NGA-ENY,Enyimba FC,Enyimba,NGA,Aba,1976,true,UNVERIFIED
+NGA-KAN,Kano Pillars,Pillars,NGA,Kano,1990,true,MOCK
+NGA-RIV,Rivers United,Rivers Utd,NGA,Port Harcourt,2016,true,MOCK
+SEN-CAS,Casa Sports,Casa Sports,SEN,Ziguinchor,1963,true,MOCK
+SEN-JAR,AS Jaraaf,Jaraaf,SEN,Dakar,1942,true,MOCK
+SEN-TEU,Teungueth FC,Teungueth,SEN,Rufisque,2004,true,VERIFIED
+GHA-KOT,Asante Kotoko,Kotoko,GHA,Kumasi,1935,true,MOCK
+GHA-HOA,Accra Hearts of Oak,Hearts of Oak,GHA,Accra,1911,true,MOCK
+GHA-ADU,Aduana Stars,Aduana Stars,GHA,Dormaa Ahenkro,1974,true,MOCK
+CIV-ASE,ASEC Mimosas,ASEC,CIV,Abidjan,1948,true,UNVERIFIED
+CIV-AFR,Africa Sports National,Africa Sports,CIV,Abidjan,1947,true,VERIFIED
+CIV-STA,Stade d'Abidjan,Stade d'Abidjan,CIV,Abidjan,1936,true,MOCK
+MAR-RAJ,Raja Club Athletic,Raja CA,MAR,Casablanca,1949,true,UNVERIFIED
+MAR-WYD,Wydad Athletic Club,Wydad AC,MAR,Casablanca,1937,true,MOCK
+MAR-FAR,FAR Rabat,FAR Rabat,MAR,Rabat,1958,true,MOCK
+EGY-AHL,Al Ahly SC,Al Ahly,EGY,Cairo,1907,true,MOCK
+EGY-ZAM,Zamalek SC,Zamalek,EGY,Cairo,1911,true,MOCK
+EGY-MAS,Al Masry SC,Al Masry,EGY,Port Said,1920,true,UNVERIFIED
+DZA-SET,ES Sétif,ES Sétif,DZA,Sétif,1958,true,MOCK
+DZA-CRB,CR Belouizdad,CR Belouizdad,DZA,Algiers,1962,true,MOCK
+DZA-MCA,MC Alger,MC Alger,DZA,Algiers,1921,true,UNVERIFIED
+TUN-EST,Espérance Sportive de Tunis,Espérance,TUN,Tunis,1919,true,MOCK
+TUN-ETS,Étoile Sportive du Sahel,Étoile du Sahel,TUN,Sousse,1925,true,MOCK
+TUN-CAF,Club Africain,Club Africain,TUN,Tunis,1920,true,UNVERIFIED
+CMR-CAN,Canon Yaoundé,Canon,CMR,Yaoundé,1930,true,MOCK
+CMR-COT,Coton Sport FC,Coton Sport,CMR,Garoua,1986,true,MOCK
+CMR-UNI,Union Douala,Union Douala,CMR,Douala,1957,true,UNVERIFIED
+ZAF-CHI,Kaizer Chiefs,Chiefs,ZAF,Johannesburg,1970,true,MOCK
+ZAF-PIR,Orlando Pirates,Pirates,ZAF,Johannesburg,1937,true,VERIFIED
+ZAF-SUN,Mamelodi Sundowns,Sundowns,ZAF,Pretoria,1970,true,UNVERIFIED

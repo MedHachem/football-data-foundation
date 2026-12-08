@@ -1,0 +1,9 @@
+competition_code,season_name,home_club_code,away_club_code,match_date,round,venue,home_score,away_score,status,verification_status
+EGY-PL,2024/2025,EGY-AHL,EGY-ZAM,2025-03-14,Matchday 20,Cairo International Stadium,2,1,PLAYED,MOCK
+EGY-PL,2024/2025,EGY-MAS,EGY-AHL,2025-04-02,Matchday 23,Port Said Stadium,0,3,PLAYED,UNVERIFIED
+MAR-BOT,2024/2025,MAR-RAJ,MAR-WYD,2025-02-21,Casablanca Derby,Mohammed V Stadium,1,1,PLAYED,VERIFIED
+NGA-NPFL,2024/2025,NGA-ENY,NGA-KAN,2025-01-18,Matchday 15,Enyimba International Stadium,2,0,PLAYED,MOCK
+ZAF-PSL,2024/2025,ZAF-CHI,ZAF-PIR,2025-03-01,Soweto Derby,FNB Stadium,1,1,PLAYED,MOCK
+GHA-PL,2024/2025,GHA-KOT,GHA-HOA,2025-02-09,Matchday 18,Baba Yara Stadium,3,2,PLAYED,UNVERIFIED
+CAF-CL,2025/2026,EGY-AHL,MAR-WYD,2026-02-15,Group Stage,Cairo International Stadium,2,2,PLAYED,MOCK
+EGY-PL,2026/2027,EGY-ZAM,EGY-MAS,,Matchday 5,Cairo International Stadium,,,SCHEDULED,MOCK

@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.timer-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.timer-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 1s linear;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    background: var(--color-bg);
+    border-radius: 50%;
+  }
+}
+
+.timer-ring__value {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-family-display);
+  font-size: 1.1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.timer-widget--urgent .timer-ring__value {
+  color: var(--color-warn);
+}
+
+.timer-caption {
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-muted);
+}

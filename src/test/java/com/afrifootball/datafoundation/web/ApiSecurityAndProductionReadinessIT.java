@@ -1,8 +1,11 @@
 package com.afrifootball.datafoundation.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -65,5 +68,31 @@ class ApiSecurityAndProductionReadinessIT extends AbstractWebIntegrationTest {
     @Test
     void swaggerAndOpenApiDocsArePubliclyReachable() throws Exception {
         mockMvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
+    }
+
+    @Test
+    void crossOriginGetRequestsReceiveTheCorsHeader() throws Exception {
+        mockMvc.perform(get("/api/v1/competitions").header("Origin", "https://example.com"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "*"));
+    }
+
+    /**
+     * Regression test: {@code WebConfig}'s CORS mapping once allowed only GET, which silently
+     * broke every real-browser submission to this POST endpoint while every other check in
+     * this suite kept passing - MockMvc without an {@code Origin} header never exercises CORS
+     * at all (there's nothing for the server to reject), which is exactly why that bug went
+     * undetected until manual browser testing surfaced it. This sends the same
+     * {@code Origin}/{@code Access-Control-Request-Method} headers a real browser's preflight
+     * {@code OPTIONS} request would send.
+     */
+    @Test
+    void corsPreflightAllowsPostToTheBingoAnswersEndpoint() throws Exception {
+        mockMvc.perform(options("/api/v1/bingo/sessions/1/answers")
+                        .header("Origin", "https://example.com")
+                        .header("Access-Control-Request-Method", "POST"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "*"))
+                .andExpect(header().string("Access-Control-Allow-Methods", containsString("POST")));
     }
 }

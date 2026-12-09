@@ -1,0 +1,35 @@
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-black);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.app-badge--neutral {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+}
+
+.app-badge--success {
+  background: rgba(16, 191, 138, 0.12);
+  color: var(--color-success-dark);
+  border: 1px solid rgba(16, 191, 138, 0.25);
+}
+
+.app-badge--danger {
+  background: rgba(217, 95, 69, 0.12);
+  color: var(--color-danger-ink);
+  border: 1px solid rgba(217, 95, 69, 0.3);
+}
+
+.app-badge--accent {
+  background: rgba(216, 164, 41, 0.16);
+  color: #8a6512;
+  border: 1px solid rgba(216, 164, 41, 0.3);
+}

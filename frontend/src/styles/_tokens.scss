@@ -1,0 +1,58 @@
+// Design tokens for the African football gaming platform, adapted from the client-approved
+// "African Football Bingo" visual prototype (violet/green/gold/coral on a warm paper
+// background, Space Grotesk display type + Inter body type) - see README "Design system".
+:root {
+  // Surfaces
+  --color-bg: #fffaf0; // "paper"
+  --color-surface: #fffdf8; // "card"
+  --color-surface-raised: #ffffff;
+  --color-sand: #f3ead7;
+
+  // Ink
+  --color-ink: #171336;
+  --color-ink-muted: #6f6689;
+
+  // Brand accents
+  --color-primary: #2e167d; // violet - headings accent, primary buttons
+  --color-primary-dark: #14102f;
+  --color-accent: #d8a429; // gold - emphasis, secondary CTA
+  --color-warn: #d95f45; // coral - timer urgency, incorrect
+  --color-success: #10bf8a; // green - correct answers, progress
+  --color-success-dark: #07845f;
+  --color-danger: #d95f45;
+  --color-danger-ink: #8a3a28;
+
+  // Cell / badge neutrals
+  --color-cell-idle-from: #fffdf8;
+  --color-cell-idle-to: #eee2ce;
+
+  // Borders & shadows
+  --color-border: #eadcc4;
+  --shadow-card: 0 15px 35px rgba(46, 22, 125, 0.09);
+  --shadow-raised: 0 10px 24px rgba(46, 22, 125, 0.16);
+  --shadow-deep: 0 24px 70px rgba(46, 22, 125, 0.13);
+
+  // Radii
+  --radius-sm: 12px;
+  --radius-md: 19px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  // Spacing scale
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  // Typography
+  --font-family-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+  --font-weight-black: 900;
+}

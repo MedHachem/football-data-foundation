@@ -18,6 +18,7 @@ import com.afrifootball.datafoundation.bingo.dto.BingoAnswerResultDto;
 import com.afrifootball.datafoundation.bingo.dto.BingoChallengeDto;
 import com.afrifootball.datafoundation.bingo.dto.BingoDtoMapper;
 import com.afrifootball.datafoundation.bingo.dto.BingoResultDto;
+import com.afrifootball.datafoundation.bingo.dto.CandidatePlayerDto;
 import com.afrifootball.datafoundation.bingo.dto.SubmitAnswerRequest;
 import com.afrifootball.datafoundation.bingo.entity.BingoCell;
 import com.afrifootball.datafoundation.bingo.entity.BingoChallenge;
@@ -78,7 +79,17 @@ public class BingoController {
         List<BingoPlayerAnswer> answers = answerService.getAnswers(sessionId, request.participantId());
         int totalCells = challengeService.getCells(session.getChallenge().getId()).size();
         int totalScore = answers.stream().mapToInt(BingoPlayerAnswer::getPointsAwarded).sum();
-        return BingoDtoMapper.toAnswerResultDto(answer, session, answers.size(), totalCells, totalScore);
+        long answeredCount = answers.stream().filter(BingoPlayerAnswer::isCorrect).count();
+        return BingoDtoMapper.toAnswerResultDto(answer, session, answeredCount, totalCells, totalScore);
+    }
+
+    @Operation(summary = "Get a candidate player to place", description =
+            "Returns one randomly-picked player known to satisfy at least one of this session's still-unanswered "
+            + "cells - which cell is never disclosed, that's for the participant to work out by picking one. "
+            + "404 if no eligible candidate remains (every matching player already used).")
+    @GetMapping("/sessions/{sessionId}/candidate-player")
+    public CandidatePlayerDto candidatePlayer(@PathVariable @Positive Long sessionId, @RequestParam UUID participantId) {
+        return answerService.getCandidatePlayer(sessionId, participantId);
     }
 
     @Operation(summary = "Get current progress for a session")

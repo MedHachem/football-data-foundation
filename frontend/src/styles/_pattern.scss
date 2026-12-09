@@ -1,0 +1,23 @@
+// Adapted from the client-approved prototype's page background: a warm paper base, two soft
+// radial color blooms (green/gold), and a faint diagonal crosshatch that fades out toward the
+// bottom of the page (via mask-image) so it never competes with content further down.
+.bg-pattern {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-bg);
+  background-image: radial-gradient(circle at 14% 10%, rgba(16, 191, 138, 0.13), transparent 28%),
+    radial-gradient(circle at 86% 0%, rgba(216, 164, 41, 0.16), transparent 30%);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.32;
+    background-image: linear-gradient(45deg, transparent 46%, rgba(216, 164, 41, 0.2) 47%, rgba(216, 164, 41, 0.2) 53%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, rgba(46, 22, 125, 0.09) 47%, rgba(46, 22, 125, 0.09) 53%, transparent 54%);
+    background-size: 54px 54px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 65%);
+  }
+}

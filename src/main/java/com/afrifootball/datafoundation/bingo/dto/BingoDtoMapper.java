@@ -9,6 +9,8 @@ import com.afrifootball.datafoundation.bingo.entity.BingoChallenge;
 import com.afrifootball.datafoundation.bingo.entity.BingoGameSession;
 import com.afrifootball.datafoundation.bingo.entity.BingoPlayerAnswer;
 import com.afrifootball.datafoundation.bingo.entity.BingoResult;
+import com.afrifootball.datafoundation.entity.Player;
+import com.afrifootball.datafoundation.entity.PlayerPosition;
 
 /** Entity -> DTO mapping for Football Bingo - no JPA entity ever leaves the controller layer. */
 public final class BingoDtoMapper {
@@ -18,7 +20,12 @@ public final class BingoDtoMapper {
 
     public static BingoChallengeDto toChallengeDto(BingoChallenge challenge, List<BingoCell> cells,
                                                     BingoGameSession session, List<BingoPlayerAnswer> answers) {
-        Map<Long, BingoPlayerAnswer> answerByCellId = answers.stream()
+        // Only correct answers populate a cell - a cell can have several incorrect attempts
+        // (see V27), and toMap would throw on a duplicate cell_id key if those weren't filtered
+        // out first. This is also what makes "answeredCount" mean "cells resolved", not
+        // "attempts made".
+        List<BingoPlayerAnswer> correctAnswers = answers.stream().filter(BingoPlayerAnswer::isCorrect).toList();
+        Map<Long, BingoPlayerAnswer> answerByCellId = correctAnswers.stream()
                 .collect(java.util.stream.Collectors.toMap(a -> a.getCell().getId(), Function.identity()));
         int totalCells = cells.size();
         int totalScore = answers.stream().mapToInt(BingoPlayerAnswer::getPointsAwarded).sum();
@@ -35,7 +42,7 @@ public final class BingoDtoMapper {
                 session != null ? session.getId() : null,
                 session != null ? session.getStatus().name() : null,
                 totalScore,
-                answers.size(),
+                correctAnswers.size(),
                 totalCells,
                 cellDtos);
     }
@@ -49,10 +56,31 @@ public final class BingoDtoMapper {
                 cell.getDifficulty().name(),
                 cell.getPoints(),
                 cell.getPromptText(),
+                entityCode(cell),
+                entityName(cell),
                 answer != null,
                 answer != null ? answer.isCorrect() : null,
                 answer != null ? answer.getPlayer().getId() : null,
                 answer != null ? answer.getPlayer().getDisplayName() : null);
+    }
+
+    /** See {@link BingoCellDto}'s javadoc for what each category maps {@code entityCode} to. */
+    private static String entityCode(BingoCell cell) {
+        return switch (cell.getCategory().getCode()) {
+            case NATIONALITY -> cell.getCountry().getIso3Code();
+            case CLUB -> cell.getClub().getId().toString();
+            case COMPETITION, TROPHY -> cell.getCompetition().getId().toString();
+            case POSITION -> cell.getPlayerPosition().getCode();
+        };
+    }
+
+    private static String entityName(BingoCell cell) {
+        return switch (cell.getCategory().getCode()) {
+            case NATIONALITY -> cell.getCountry().getName();
+            case CLUB -> cell.getClub().getName();
+            case COMPETITION, TROPHY -> cell.getCompetition().getName();
+            case POSITION -> cell.getPlayerPosition().getName();
+        };
     }
 
     public static BingoAnswerResultDto toAnswerResultDto(BingoPlayerAnswer answer, BingoGameSession session,
@@ -68,10 +96,23 @@ public final class BingoDtoMapper {
                 totalCells);
     }
 
+    public static CandidatePlayerDto toCandidatePlayerDto(Player player, int candidatesRemaining) {
+        PlayerPosition position = player.getPrimaryPosition();
+        return new CandidatePlayerDto(
+                player.getId(),
+                player.getDisplayName(),
+                player.getNationality().getIso3Code(),
+                player.getNationality().getName(),
+                position != null ? position.getCode() : null,
+                position != null ? position.getName() : null,
+                candidatesRemaining);
+    }
+
     public static BingoResultDto toResultDto(BingoResult result) {
         return new BingoResultDto(
                 result.getSession().getId(),
                 result.getChallenge().getChallengeDate(),
+                result.getSession().getStatus().name(),
                 result.getCorrectCount(),
                 result.getTotalCells(),
                 result.getTotalScore(),

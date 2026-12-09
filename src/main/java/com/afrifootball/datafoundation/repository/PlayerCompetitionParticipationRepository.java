@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.afrifootball.datafoundation.entity.Player;
 import com.afrifootball.datafoundation.entity.PlayerCompetitionParticipation;
 
 public interface PlayerCompetitionParticipationRepository extends JpaRepository<PlayerCompetitionParticipation, Long> {
@@ -36,4 +37,8 @@ public interface PlayerCompetitionParticipationRepository extends JpaRepository<
 
     /** Pool size for Bingo's challenge generator (how many participation rows exist for any edition of this competition). */
     long countByCompetitionSeason_Competition_Id(Long competitionId);
+
+    /** Bingo's "candidate player" picker: every distinct player who has participated in any edition of this competition. */
+    @Query("SELECT DISTINCT p.player FROM PlayerCompetitionParticipation p WHERE p.competitionSeason.competition.id = :competitionId")
+    List<Player> findDistinctPlayersByCompetitionId(@Param("competitionId") Long competitionId);
 }

@@ -1,0 +1,6 @@
+<div class="timer-widget" [class.timer-widget--urgent]="isUrgent()">
+  <div class="timer-ring" [style.background]="ringGradient()">
+    <span class="timer-ring__value">{{ ringLabel() }}</span>
+  </div>
+  <span class="timer-caption">{{ displayText() }}</span>
+</div>

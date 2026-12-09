@@ -2,6 +2,7 @@ package com.afrifootball.datafoundation.bingo.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -24,6 +25,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 
 import com.afrifootball.datafoundation.AbstractIntegrationTest;
+import com.afrifootball.datafoundation.bingo.dto.CandidatePlayerDto;
 import com.afrifootball.datafoundation.bingo.entity.BingoGameSession;
 import com.afrifootball.datafoundation.bingo.entity.BingoPlayerAnswer;
 import com.afrifootball.datafoundation.exception.ConflictException;
@@ -68,23 +70,44 @@ class BingoAnswerServiceIT extends AbstractIntegrationTest {
 
     @Test
     @Transactional
-    void incorrectAnswerIsRecordedWithZeroPointsAndStillConsumesTheSlot() {
-        // Two cells so the session doesn't auto-complete after the first answer - that
-        // would make a *second* submission to the same cell fail with "session completed"
-        // instead of the "already answered" rejection this test wants to exercise.
+    void incorrectAnswerIsRecordedWithZeroPointsAndDoesNotLockTheCell() {
+        // Two cells so submitting the SAME (ineligible) player twice would otherwise be
+        // rejected by the player-reuse rule rather than exercising the cell-locking rule this
+        // test cares about - a different player is used for the second (correct) attempt.
         Fixture fx = twoClubCellChallenge(LocalDate.of(2032, 1, 2), "VERIFIED");
         UUID participant = UUID.randomUUID();
         BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
         Long ineligiblePlayerId = verifiedPlayerNotAtClub(fx.clubId());
 
-        BingoPlayerAnswer answer = answerService.submitAnswer(session.getId(), participant, fx.cellId(), ineligiblePlayerId);
+        BingoPlayerAnswer wrong = answerService.submitAnswer(session.getId(), participant, fx.cellId(), ineligiblePlayerId);
 
-        assertThat(answer.isCorrect()).isFalse();
-        assertThat(answer.getPointsAwarded()).isZero();
-        // The slot WAS consumed (a row exists) - re-answering the same cell is rejected.
-        assertThatThrownBy(() -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), ineligiblePlayerId))
-                .isInstanceOf(ConflictException.class)
-                .hasMessageContaining("already been answered");
+        assertThat(wrong.isCorrect()).isFalse();
+        assertThat(wrong.getPointsAwarded()).isZero();
+
+        // A later, CORRECT attempt on that same cell (by a different player) still succeeds -
+        // an incorrect guess doesn't permanently use up the cell, only the player who was tried
+        // (see the class javadoc's "invalid vs. incorrect vs. locked" section).
+        Long eligiblePlayerId = playerForClub(fx.clubId(), "VERIFIED");
+        BingoPlayerAnswer right = answerService.submitAnswer(session.getId(), participant, fx.cellId(), eligiblePlayerId);
+        assertThat(right.isCorrect()).isTrue();
+
+        // Both rows exist - the incorrect attempt was never deleted, just not locking.
+        Long answerCount = jdbc.queryForObject(
+                "SELECT count(*) FROM bingo_player_answer WHERE session_id = ? AND cell_id = ?",
+                Long.class, session.getId(), fx.cellId());
+        assertThat(answerCount).isEqualTo(2L);
+
+        // NOW the cell is locked - a correct answer already exists for it.
+        List<Long> otherEligiblePlayers = jdbc.queryForList("""
+                SELECT p.id FROM player p JOIN player_club_history h ON h.player_id = p.id
+                WHERE h.club_id = ? AND p.verification_status = 'VERIFIED' AND p.id <> ? LIMIT 1
+                """, Long.class, fx.clubId(), eligiblePlayerId);
+        if (!otherEligiblePlayers.isEmpty()) {
+            Long anotherEligiblePlayerId = otherEligiblePlayers.get(0);
+            assertThatThrownBy(() -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), anotherEligiblePlayerId))
+                    .isInstanceOf(ConflictException.class)
+                    .hasMessageContaining("already been correctly answered");
+        }
     }
 
     @Test
@@ -144,7 +167,7 @@ class BingoAnswerServiceIT extends AbstractIntegrationTest {
         Long playerB = verifiedPlayerNotAtClub(fx.clubId());
         assertThatThrownBy(() -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), playerB))
                 .isInstanceOf(ConflictException.class)
-                .hasMessageContaining("already been answered");
+                .hasMessageContaining("already been correctly answered");
     }
 
     @Test
@@ -339,25 +362,175 @@ class BingoAnswerServiceIT extends AbstractIntegrationTest {
         assertThat(sessionCount).isEqualTo(1L);
     }
 
+    // ---- candidate-player (player-first flow) ----
+
+    @Test
+    @Transactional
+    void candidatePlayerReturnsAnEligiblePlayerMatchingAnUnansweredCell() {
+        Fixture fx = clubChallenge(LocalDate.of(2032, 7, 1), "VERIFIED");
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
+
+        CandidatePlayerDto candidate = answerService.getCandidatePlayer(session.getId(), participant);
+
+        assertThat(candidate.candidatesRemaining()).isGreaterThanOrEqualTo(1);
+        Long isAtClub = jdbc.queryForObject("""
+                SELECT count(*) FROM player_club_history WHERE club_id = ? AND player_id = ?
+                """, Long.class, fx.clubId(), candidate.playerId());
+        assertThat(isAtClub).as("the proposed candidate must actually satisfy the one unanswered cell").isEqualTo(1L);
+    }
+
+    @Test
+    @Transactional
+    void candidatePlayerRespectsTheChallengesVerificationPolicy() {
+        Fixture fx = clubChallenge(LocalDate.of(2032, 7, 2), "VERIFIED");
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
+
+        CandidatePlayerDto candidate = answerService.getCandidatePlayer(session.getId(), participant);
+
+        String status = jdbc.queryForObject(
+                "SELECT verification_status FROM player WHERE id = ?", String.class, candidate.playerId());
+        assertThat(status).isEqualTo("VERIFIED");
+    }
+
+    @Test
+    @Transactional
+    void candidatePlayerNeverProposesAPlayerAlreadyUsedInThisGrid() {
+        // Needs a club with >= 2 distinct verified players, so excluding one still leaves a
+        // candidate to assert on - an arbitrary/first club (as twoClubCellChallenge picks)
+        // isn't guaranteed to have more than one.
+        Long clubId = jdbc.queryForObject("""
+                SELECT club_id FROM player_club_history h JOIN player p ON p.id = h.player_id
+                WHERE p.verification_status = 'VERIFIED'
+                GROUP BY club_id HAVING COUNT(DISTINCT h.player_id) >= 2 LIMIT 1
+                """, Long.class);
+        Long challengeId = insertChallenge(LocalDate.of(2032, 7, 3), "VERIFIED");
+        Long categoryId = jdbc.queryForObject("SELECT id FROM bingo_cell_category WHERE code = 'CLUB'", Long.class);
+        Long cellA = insertCell(challengeId, 0, 0, categoryId, clubId, null, null, null, 20);
+        insertCell(challengeId, 0, 1, categoryId, clubId, null, null, null, 20);
+
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(challengeId, participant);
+        Long playerA = playerForClub(clubId, "VERIFIED");
+        answerService.submitAnswer(session.getId(), participant, cellA, playerA);
+
+        for (int i = 0; i < 5; i++) {
+            CandidatePlayerDto candidate = answerService.getCandidatePlayer(session.getId(), participant);
+            assertThat(candidate.playerId()).isNotEqualTo(playerA);
+        }
+    }
+
+    @Test
+    @Transactional
+    void candidatePlayerIsRejectedOnceTheSessionHasFinished() {
+        Fixture fx = clubChallenge(LocalDate.of(2032, 7, 4), "VERIFIED");
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
+        Long player = playerForClub(fx.clubId(), "VERIFIED");
+        answerService.submitAnswer(session.getId(), participant, fx.cellId(), player); // the only cell -> session COMPLETED
+
+        assertThatThrownBy(() -> answerService.getCandidatePlayer(session.getId(), participant))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("no longer accepting answers");
+    }
+
+    @Test
+    @Transactional
+    void candidatePlayerReturns404OncePoolIsExhaustedWhileSessionStillInProgress() {
+        // Pick the real club with the SMALLEST verified-player pool so it can be fully
+        // exhausted with a handful of filler submissions - skips gracefully (not a failure)
+        // if the fixed mock dataset ever changes shape enough that no small-enough pool exists.
+        Long clubId = jdbc.queryForObject("""
+                SELECT club_id FROM player_club_history h JOIN player p ON p.id = h.player_id
+                WHERE p.verification_status = 'VERIFIED'
+                GROUP BY club_id ORDER BY COUNT(DISTINCT h.player_id) ASC LIMIT 1
+                """, Long.class);
+        List<Long> eligiblePlayers = jdbc.queryForList("""
+                SELECT DISTINCT p.id FROM player p JOIN player_club_history h ON h.player_id = p.id
+                WHERE h.club_id = ? AND p.verification_status = 'VERIFIED'
+                """, Long.class, clubId);
+        assumeTrue(eligiblePlayers.size() <= 6, "needs a club with a small eligible pool to exhaust in a test");
+
+        Long challengeId = insertChallenge(LocalDate.of(2032, 7, 5), "VERIFIED");
+        Long clubCategoryId = jdbc.queryForObject("SELECT id FROM bingo_cell_category WHERE code = 'CLUB'", Long.class);
+        Long targetCellId = insertCell(challengeId, 0, 0, clubCategoryId, clubId, null, null, null, 20);
+        Long otherClubId = jdbc.queryForObject("SELECT id FROM club WHERE id <> ? ORDER BY id LIMIT 1", Long.class, clubId);
+
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(challengeId, participant);
+
+        // One filler cell per eligible player (a different club, so these submissions are
+        // merely "incorrect" - that's fine, using a player anywhere in the grid still marks
+        // them used and removes them from the candidate pool).
+        for (int i = 0; i < eligiblePlayers.size(); i++) {
+            Long fillerCellId = insertCell(challengeId, 1 + i / 4, i % 4, clubCategoryId, otherClubId, null, null, null, 20);
+            answerService.submitAnswer(session.getId(), participant, fillerCellId, eligiblePlayers.get(i));
+        }
+
+        assertThatThrownBy(() -> answerService.getCandidatePlayer(session.getId(), participant))
+                .isInstanceOf(NotFoundException.class);
+        assertThat(targetCellId).isNotNull(); // the target cell itself is still untouched/unanswered
+    }
+
     // ---- concurrency: deliberately not @Transactional, see class javadoc ----
 
     @Test
-    void concurrentSubmissionsForTheSameCellOnlyOneSucceeds() throws Exception {
-        Fixture fx = clubChallenge(LocalDate.of(2032, 6, 1), "VERIFIED");
+    void concurrentCorrectSubmissionsForTheSameCellOnlyOneSucceeds() throws Exception {
+        // Both candidates must be genuinely CORRECT for this cell - post-V27, two racing
+        // INCORRECT submissions for the same cell no longer conflict at all (neither locks it),
+        // so the real invariant worth testing concurrently is "at most one CORRECT answer per
+        // cell", which needs a club with >= 2 distinct verified players to race fairly.
+        Long clubId = jdbc.queryForObject("""
+                SELECT club_id FROM player_club_history h JOIN player p ON p.id = h.player_id
+                WHERE p.verification_status = 'VERIFIED'
+                GROUP BY club_id HAVING COUNT(DISTINCT h.player_id) >= 2 LIMIT 1
+                """, Long.class);
+        Fixture fx = cellChallenge(LocalDate.of(2032, 6, 1), "VERIFIED", "CLUB", clubId, null, null, null);
+        List<Long> eligiblePlayers = jdbc.queryForList("""
+                SELECT DISTINCT p.id FROM player p JOIN player_club_history h ON h.player_id = p.id
+                WHERE h.club_id = ? AND p.verification_status = 'VERIFIED' LIMIT 2
+                """, Long.class, clubId);
+        Long playerA = eligiblePlayers.get(0);
+        Long playerB = eligiblePlayers.get(1);
         UUID participant = UUID.randomUUID();
         BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
-        Long playerA = playerForClub(fx.clubId(), "VERIFIED");
-        Long playerB = verifiedPlayerNotAtClub(fx.clubId());
 
         int[] outcomes = runConcurrently(
                 () -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), playerA),
                 () -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), playerB));
 
-        assertThat(outcomes[0] + outcomes[1]).as("exactly one of the two racing submissions should succeed").isEqualTo(1);
-        Long answerCount = jdbc.queryForObject(
-                "SELECT count(*) FROM bingo_player_answer WHERE session_id = ? AND cell_id = ?",
+        assertThat(outcomes[0] + outcomes[1]).as("exactly one of the two racing CORRECT submissions should succeed").isEqualTo(1);
+        Long correctAnswerCount = jdbc.queryForObject(
+                "SELECT count(*) FROM bingo_player_answer WHERE session_id = ? AND cell_id = ? AND is_correct = true",
                 Long.class, session.getId(), fx.cellId());
-        assertThat(answerCount).isEqualTo(1L);
+        assertThat(correctAnswerCount).isEqualTo(1L);
+    }
+
+    @Test
+    void concurrentIncorrectSubmissionsForTheSameCellBothSucceed() throws Exception {
+        // The flip side of the test above: since incorrect attempts no longer lock a cell,
+        // two concurrent WRONG guesses for the same cell don't conflict with each other at all
+        // - both are legitimately recorded (by two different, still-unused players).
+        Fixture fx = clubChallenge(LocalDate.of(2032, 6, 3), "VERIFIED");
+        UUID participant = UUID.randomUUID();
+        BingoGameSession session = answerService.getOrCreateSession(fx.challengeId(), participant);
+        List<Long> ineligible = jdbc.queryForList("""
+                SELECT id FROM player WHERE verification_status = 'VERIFIED'
+                AND id NOT IN (SELECT player_id FROM player_club_history WHERE club_id = ?) LIMIT 2
+                """, Long.class, fx.clubId());
+        Long playerA = ineligible.get(0);
+        Long playerB = ineligible.get(1);
+
+        int[] outcomes = runConcurrently(
+                () -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), playerA),
+                () -> answerService.submitAnswer(session.getId(), participant, fx.cellId(), playerB));
+
+        assertThat(outcomes[0] + outcomes[1]).as("both racing INCORRECT submissions should succeed - neither locks the cell").isEqualTo(2);
+        Long incorrectAnswerCount = jdbc.queryForObject(
+                "SELECT count(*) FROM bingo_player_answer WHERE session_id = ? AND cell_id = ? AND is_correct = false",
+                Long.class, session.getId(), fx.cellId());
+        assertThat(incorrectAnswerCount).isEqualTo(2L);
     }
 
     @Test

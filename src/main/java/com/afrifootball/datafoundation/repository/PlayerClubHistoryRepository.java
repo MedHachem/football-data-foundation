@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.afrifootball.datafoundation.entity.Player;
 import com.afrifootball.datafoundation.entity.PlayerClubHistory;
 
 public interface PlayerClubHistoryRepository extends JpaRepository<PlayerClubHistory, Long> {
@@ -43,4 +44,8 @@ public interface PlayerClubHistoryRepository extends JpaRepository<PlayerClubHis
 
     /** Pool size for Bingo's challenge generator (how many history rows reference this club - a cheap upper-bound proxy for "how many players"). */
     long countByClub_Id(Long clubId);
+
+    /** Bingo's "candidate player" picker: every distinct player who has ever been registered at this club. */
+    @Query("SELECT DISTINCT h.player FROM PlayerClubHistory h WHERE h.club.id = :clubId")
+    List<Player> findDistinctPlayersByClubId(@Param("clubId") Long clubId);
 }

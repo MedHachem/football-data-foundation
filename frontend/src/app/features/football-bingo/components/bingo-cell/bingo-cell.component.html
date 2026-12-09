@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="cell"
+  [class]="'cell--' + state()"
+  [disabled]="disabled() && !cell().answered"
+  (click)="onClick()"
+>
+  <app-football-entity-icon
+    [category]="cell().category"
+    [entityCode]="cell().entityCode"
+    [entityName]="cell().entityName"
+    size="sm"
+  />
+
+  <span class="cell__prompt">{{ cell().entityName }}</span>
+
+  @if (cell().answered) {
+    <span class="cell__answer">{{ cell().submittedPlayerName }}</span>
+    <span class="cell__mark" aria-hidden="true">✓</span>
+  }
+</button>

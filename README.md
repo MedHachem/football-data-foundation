@@ -326,6 +326,13 @@ past them, the database allows exactly one insert to win and the loser's
 duplicate row. Verified directly in `BingoAnswerServiceIT` with concurrent submissions
 against both the same cell and the same player.
 
+### Frontend
+
+A playable Angular 18 client for Football Bingo lives in `frontend/` - see
+`frontend/README.md` for its architecture, design system, and how to run it locally alongside
+this backend. It talks to this API exclusively through the endpoints documented above; no
+gameplay rule is computed or duplicated client-side.
+
 ## Architecture decisions
 
 - **Flyway migrations are schema-only.** Mock data is never a migration - it's loaded by

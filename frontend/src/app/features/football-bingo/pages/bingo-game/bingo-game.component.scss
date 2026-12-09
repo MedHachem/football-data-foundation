@@ -1,0 +1,75 @@
+:host {
+  display: block;
+}
+
+// Plain block flow, not flex - this is just a single vertically-stacked column (header, then
+// board), and flex here only added a width-computation hazard (see .game__board below) for no
+// layout benefit over normal block stacking + margin.
+.game {
+  min-height: 100vh;
+  padding: var(--space-4);
+}
+
+.game > * + * {
+  margin-top: var(--space-4);
+}
+
+.game__header {
+  min-width: 0;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// width: 100% + max-width + margin: auto is the standard "shrinks on narrow screens, capped
+// and centered on wide ones" pattern. min-width: 0 is the part that's easy to forget: a flex
+// container (this one has display: flex internally for its own children) still participates
+// in its own parent's normal block sizing for ITS width, but combined with content as wide as
+// a 4-column grid, leaving min-width at its initial auto let this box refuse to shrink below
+// the grid's content size - overflowing the viewport on narrow screens despite width: 100%.
+.game__board {
+  min-width: 0;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.game__candidate {
+  min-width: 0;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.game__inline-error {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-warn);
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.game__board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.game__status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  text-align: center;
+  color: var(--color-ink-muted);
+}

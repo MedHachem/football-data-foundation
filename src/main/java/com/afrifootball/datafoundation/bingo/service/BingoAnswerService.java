@@ -2,8 +2,14 @@ package com.afrifootball.datafoundation.bingo.service;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.stream.Collectors;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -11,6 +17,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.afrifootball.datafoundation.bingo.dto.BingoDtoMapper;
+import com.afrifootball.datafoundation.bingo.dto.CandidatePlayerDto;
 import com.afrifootball.datafoundation.bingo.entity.BingoCategoryCode;
 import com.afrifootball.datafoundation.bingo.entity.BingoCell;
 import com.afrifootball.datafoundation.bingo.entity.BingoChallenge;
@@ -24,9 +32,13 @@ import com.afrifootball.datafoundation.bingo.repository.BingoPlayerAnswerReposit
 import com.afrifootball.datafoundation.bingo.repository.BingoResultRepository;
 import com.afrifootball.datafoundation.dto.EligibilityResult;
 import com.afrifootball.datafoundation.entity.Player;
+import com.afrifootball.datafoundation.entity.VerificationStatus;
 import com.afrifootball.datafoundation.exception.ConflictException;
 import com.afrifootball.datafoundation.exception.NotFoundException;
+import com.afrifootball.datafoundation.repository.PlayerClubHistoryRepository;
+import com.afrifootball.datafoundation.repository.PlayerCompetitionParticipationRepository;
 import com.afrifootball.datafoundation.repository.PlayerRepository;
+import com.afrifootball.datafoundation.repository.PlayerTrophyRepository;
 import com.afrifootball.datafoundation.service.PlayerEligibilityService;
 
 /**
@@ -35,19 +47,26 @@ import com.afrifootball.datafoundation.service.PlayerEligibilityService;
  * (plus its own {@code participantId} for ownership); every fact used to decide correctness
  * or eligibility is looked up here, from the database, never trusted from the request.
  *
- * <h2>Invalid vs. incorrect</h2>
+ * <h2>Invalid vs. incorrect vs. locked (player-first flow)</h2>
  * A submission is rejected before anything is persisted (no slot consumed) if: the session
  * doesn't belong to the caller, the session isn't {@code IN_PROGRESS} (already completed,
  * or the challenge's deadline has passed - checked lazily on every call via
  * {@link #expireIfPastDeadline}), the cell doesn't belong to this session's challenge, the
- * cell was already answered, the player doesn't exist, the player fails the challenge's
- * verification-status policy, or the player was already used elsewhere in this grid. Only
- * once all of that passes does a {@link BingoPlayerAnswer} row get written - correct or not.
+ * cell is already CORRECTLY answered, the player doesn't exist, the player fails the
+ * challenge's verification-status policy, or the player was already used elsewhere in this
+ * grid. Only once all of that passes does a {@link BingoPlayerAnswer} row get written -
+ * correct or not.
+ * <p>
+ * A cell is NOT locked by an incorrect guess (see V27): the backend proposes one candidate
+ * player at a time, and a wrong guess on a cell doesn't mean no other candidate could ever
+ * correctly fill it, so the cell stays open for a later attempt. A player IS "spent" the
+ * moment they're used anywhere in the grid, right or wrong - that part is unchanged.
  *
  * <h2>Concurrency</h2>
- * The pre-checks above are re-validated by unique constraints at insert time
- * ({@code uq_bingo_answer_session_cell}, {@code uq_bingo_answer_session_player}) - if two
- * requests race past the pre-checks, exactly one insert succeeds and the other's
+ * The pre-checks above are re-validated by unique constraints/indexes at insert time
+ * ({@code uq_bingo_answer_session_cell_correct} - a cell can have many incorrect rows but at
+ * most one correct one - and {@code uq_bingo_answer_session_player}) - if two requests race
+ * past the pre-checks, exactly one insert succeeds and the other's
  * {@link DataIntegrityViolationException} is translated to a 409, not a 500.
  */
 @Service
@@ -61,18 +80,26 @@ public class BingoAnswerService {
     private final BingoPlayerAnswerRepository answerRepository;
     private final BingoResultRepository resultRepository;
     private final PlayerRepository playerRepository;
+    private final PlayerClubHistoryRepository clubHistoryRepository;
+    private final PlayerCompetitionParticipationRepository participationRepository;
+    private final PlayerTrophyRepository trophyRepository;
     private final PlayerEligibilityService eligibilityService;
     private final BingoChallengeService challengeService;
 
     public BingoAnswerService(BingoGameSessionRepository sessionRepository, BingoCellRepository cellRepository,
                                BingoPlayerAnswerRepository answerRepository, BingoResultRepository resultRepository,
-                               PlayerRepository playerRepository, PlayerEligibilityService eligibilityService,
+                               PlayerRepository playerRepository, PlayerClubHistoryRepository clubHistoryRepository,
+                               PlayerCompetitionParticipationRepository participationRepository,
+                               PlayerTrophyRepository trophyRepository, PlayerEligibilityService eligibilityService,
                                BingoChallengeService challengeService) {
         this.sessionRepository = sessionRepository;
         this.cellRepository = cellRepository;
         this.answerRepository = answerRepository;
         this.resultRepository = resultRepository;
         this.playerRepository = playerRepository;
+        this.clubHistoryRepository = clubHistoryRepository;
+        this.participationRepository = participationRepository;
+        this.trophyRepository = trophyRepository;
         this.eligibilityService = eligibilityService;
         this.challengeService = challengeService;
     }
@@ -97,8 +124,8 @@ public class BingoAnswerService {
         if (!cell.getChallenge().getId().equals(session.getChallenge().getId())) {
             throw new ConflictException("This cell does not belong to this session's challenge");
         }
-        if (answerRepository.existsBySession_IdAndCell_Id(sessionId, cellId)) {
-            throw new ConflictException("This cell has already been answered in this session");
+        if (answerRepository.existsBySession_IdAndCell_IdAndCorrectTrue(sessionId, cellId)) {
+            throw new ConflictException("This cell has already been correctly answered in this session");
         }
 
         Player player = playerRepository.findById(playerId)
@@ -129,6 +156,67 @@ public class BingoAnswerService {
 
         maybeCompleteSession(session);
         return answer;
+    }
+
+    /**
+     * One randomly-picked player who satisfies at least one of this session's still-unanswered
+     * cells (which one is never disclosed - see {@link CandidatePlayerDto}'s javadoc). This is
+     * the server-side half of the player-first flow: the client shows this player and lets the
+     * participant pick a cell, then submits exactly the same {@link #submitAnswer} call as
+     * before - this method only decides WHICH player to propose, never whether a submission is
+     * correct.
+     */
+    @Transactional
+    public CandidatePlayerDto getCandidatePlayer(Long sessionId, UUID participantId) {
+        BingoGameSession session = loadOwnedSession(sessionId, participantId);
+        expireIfPastDeadline(session);
+        if (session.getStatus() != BingoSessionStatus.IN_PROGRESS) {
+            throw new ConflictException("This session is no longer accepting answers (status: " + session.getStatus() + ")");
+        }
+
+        List<BingoPlayerAnswer> answers = answerRepository.findBySession_Id(sessionId);
+        // A cell with only incorrect attempts is still "unanswered" - it stays in the candidate
+        // pool for a future (different) player. Every attempted player, right or wrong, is
+        // "used" either way (see class javadoc).
+        Set<Long> answeredCellIds = answers.stream()
+                .filter(BingoPlayerAnswer::isCorrect)
+                .map(a -> a.getCell().getId())
+                .collect(Collectors.toSet());
+        Set<Long> usedPlayerIds = answers.stream().map(a -> a.getPlayer().getId()).collect(Collectors.toSet());
+
+        List<BingoCell> unansweredCells = cellRepository.findByChallenge_IdOrderByRowIndexAscColIndexAsc(session.getChallenge().getId())
+                .stream()
+                .filter(cell -> !answeredCellIds.contains(cell.getId()))
+                .toList();
+
+        VerificationStatus minStatus = session.getChallenge().getMinVerificationStatus();
+        Map<Long, Player> pool = new LinkedHashMap<>();
+        for (BingoCell cell : unansweredCells) {
+            for (Player candidate : eligiblePlayersForCell(cell)) {
+                if (!usedPlayerIds.contains(candidate.getId())
+                        && candidate.getVerificationStatus().ordinal() >= minStatus.ordinal()) {
+                    pool.putIfAbsent(candidate.getId(), candidate);
+                }
+            }
+        }
+
+        if (pool.isEmpty()) {
+            throw new NotFoundException("No eligible candidate players remain for session: " + sessionId);
+        }
+
+        List<Player> players = new ArrayList<>(pool.values());
+        Player chosen = players.get(ThreadLocalRandom.current().nextInt(players.size()));
+        return BingoDtoMapper.toCandidatePlayerDto(chosen, players.size());
+    }
+
+    private List<Player> eligiblePlayersForCell(BingoCell cell) {
+        return switch (cell.getCategory().getCode()) {
+            case CLUB -> clubHistoryRepository.findDistinctPlayersByClubId(cell.getClub().getId());
+            case NATIONALITY -> playerRepository.findByNationalityIdOrSecondaryNationalityId(cell.getCountry().getId());
+            case COMPETITION -> participationRepository.findDistinctPlayersByCompetitionId(cell.getCompetition().getId());
+            case TROPHY -> trophyRepository.findDistinctPlayersByCompetitionId(cell.getCompetition().getId());
+            case POSITION -> playerRepository.findByPrimaryPosition_Code(cell.getPlayerPosition().getCode());
+        };
     }
 
     @Transactional
@@ -191,9 +279,11 @@ public class BingoAnswerService {
     }
 
     private void maybeCompleteSession(BingoGameSession session) {
-        long answered = answerRepository.countBySession_Id(session.getId());
+        // Correctly-answered cells, not "rows in bingo_player_answer" - a cell can accumulate
+        // several incorrect attempts without ever counting toward completion (see V27).
+        long resolved = answerRepository.countBySession_IdAndCorrectTrue(session.getId());
         long totalCells = cellRepository.countByChallenge_Id(session.getChallenge().getId());
-        if (answered >= totalCells) {
+        if (resolved >= totalCells) {
             finalizeSession(session, BingoSessionStatus.COMPLETED);
         }
     }

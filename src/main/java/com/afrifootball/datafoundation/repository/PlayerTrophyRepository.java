@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import com.afrifootball.datafoundation.entity.Player;
 import com.afrifootball.datafoundation.entity.PlayerTrophy;
 
 public interface PlayerTrophyRepository extends JpaRepository<PlayerTrophy, Long> {
@@ -31,4 +32,8 @@ public interface PlayerTrophyRepository extends JpaRepository<PlayerTrophy, Long
 
     /** Pool size for Bingo's challenge generator (how many trophy rows exist for any edition of this competition). */
     long countByCompetitionSeason_Competition_Id(Long competitionId);
+
+    /** Bingo's "candidate player" picker: every distinct player who has won a trophy/award in any edition of this competition. */
+    @Query("SELECT DISTINCT t.player FROM PlayerTrophy t WHERE t.competitionSeason.competition.id = :competitionId")
+    List<Player> findDistinctPlayersByCompetitionId(@Param("competitionId") Long competitionId);
 }

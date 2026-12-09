@@ -1,0 +1,37 @@
+<div class="game bg-pattern">
+  @if (store.challenge(); as challenge) {
+    <header class="game__header">
+      <app-button variant="ghost" (pressed)="goHome()">&larr; Home</app-button>
+      <app-game-timer [expiresAt]="challenge.expiresAt" [challengeDate]="challenge.challengeDate" (expired)="onExpired()" />
+    </header>
+
+    <app-candidate-player-card
+      class="game__candidate"
+      [candidate]="store.candidate()"
+      [loading]="store.loading()"
+      [exhausted]="store.candidatesExhausted()"
+      (skip)="onSkip()"
+    />
+
+    @if (store.error(); as error) {
+      <p class="game__inline-error">{{ error.message }}</p>
+    }
+
+    <app-card class="game__board">
+      <div class="game__board-head">
+        <app-badge tone="accent">Daily Grid &middot; {{ challenge.challengeDate }}</app-badge>
+        <app-game-score [score]="challenge.totalScore" />
+      </div>
+
+      <app-bingo-grid [cells]="challenge.cells" [disabled]="store.loading()" (cellChosen)="onCellChosen($event)" />
+    </app-card>
+  } @else if (store.error()) {
+    <div class="game__status">
+      <p>Could not load today's challenge.</p>
+      <p>{{ store.error()?.message }}</p>
+      <app-button variant="ghost" (pressed)="goHome()">Back home</app-button>
+    </div>
+  } @else {
+    <p class="game__status">Loading your board...</p>
+  }
+</div>

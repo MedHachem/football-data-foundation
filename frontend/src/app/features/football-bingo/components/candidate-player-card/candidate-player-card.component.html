@@ -1,0 +1,19 @@
+@if (candidate(); as c) {
+  <div class="candidate-card">
+    <div class="candidate-card__player">
+      <strong class="candidate-card__name">{{ c.displayName }}</strong>
+    </div>
+    <div class="candidate-card__actions">
+      <app-button variant="ghost" [disabled]="loading()" (pressed)="skip.emit()">Skip</app-button>
+      <small class="candidate-card__remaining">{{ c.candidatesRemaining }} left</small>
+    </div>
+  </div>
+} @else if (exhausted()) {
+  <div class="candidate-card candidate-card--empty">
+    <p>No eligible players remain for your remaining cells. You can still check your current progress, or wait for the next daily challenge.</p>
+  </div>
+} @else {
+  <div class="candidate-card candidate-card--empty">
+    <p>Finding a player&hellip;</p>
+  </div>
+}

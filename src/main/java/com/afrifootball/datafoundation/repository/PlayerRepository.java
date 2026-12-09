@@ -39,4 +39,13 @@ public interface PlayerRepository extends JpaRepository<Player, Long>, JpaSpecif
 
     /** How many players primarily play this position - used by Bingo's challenge generator to size a POSITION cell's pool. */
     long countByPrimaryPosition_Code(String positionCode);
+
+    /** Bingo's "candidate player" picker: every player holding this nationality, primary or secondary. */
+    @EntityGraph(attributePaths = {"nationality", "primaryPosition"})
+    @Query("SELECT p FROM Player p WHERE p.nationality.id = :countryId OR p.secondaryNationality.id = :countryId")
+    List<Player> findByNationalityIdOrSecondaryNationalityId(@Param("countryId") Long countryId);
+
+    /** Bingo's "candidate player" picker: every player whose primary position is this code. */
+    @EntityGraph(attributePaths = {"nationality", "primaryPosition"})
+    List<Player> findByPrimaryPosition_Code(String positionCode);
 }

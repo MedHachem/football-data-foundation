@@ -1,0 +1,58 @@
+@use '@fontsource/inter/400.css' as *;
+@use '@fontsource/inter/500.css' as *;
+@use '@fontsource/inter/600.css' as *;
+@use '@fontsource/inter/700.css' as *;
+@use '@fontsource/space-grotesk/500.css' as *;
+@use '@fontsource/space-grotesk/600.css' as *;
+@use '@fontsource/space-grotesk/700.css' as *;
+// Flags are NOT pulled in via flag-icons' own CSS: its stylesheet references every flag in both
+// 4x3 and 1x1 variants, and Angular's esbuild-based asset pipeline flattens referenced media by
+// filename only, so "ng.svg" (4x3) collides with "ng.svg" (1x1) and the build fails. Instead, the
+// handful of real flag SVGs this CAF-focused platform needs are copied once from this package into
+// public/football/nations/ (see that folder's README) and served as plain static files.
+@use 'styles/tokens' as *;
+@use 'styles/pattern' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-family-base);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  // Defensive: a single long unbreakable word (e.g. "CONFEDERATION" in an uppercase cell
+  // prompt) would otherwise overflow its box and widen the page's scrollable area at narrow
+  // viewports instead of wrapping - see the frontend README's "Responsive layout" note.
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-ink);
+}
+
+p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  line-height: 1.6;
+}
+
+button {
+  font-family: inherit;
+}
+

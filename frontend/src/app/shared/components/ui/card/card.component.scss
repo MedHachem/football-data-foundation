@@ -1,0 +1,21 @@
+@use '../../../../../styles/pattern' as *;
+
+// Custom elements default to display:inline, which silently ignores width/max-width - and
+// unlike the page components, callers DO apply layout classes (width, max-width, flex item
+// sizing) directly onto <app-card>'s host tag (see bingo-game.component.html's
+// class="game__board"), so this one actually needs the fix, not just its inner .app-card div.
+:host {
+  display: block;
+}
+
+.app-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+
+.app-card--pattern {
+  @extend .bg-pattern;
+}

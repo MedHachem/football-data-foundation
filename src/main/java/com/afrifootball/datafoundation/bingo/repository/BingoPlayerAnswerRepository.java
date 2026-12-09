@@ -13,9 +13,11 @@ public interface BingoPlayerAnswerRepository extends JpaRepository<BingoPlayerAn
             "cell.playerPosition", "player", "player.nationality", "player.primaryPosition"})
     List<BingoPlayerAnswer> findBySession_Id(Long sessionId);
 
-    boolean existsBySession_IdAndCell_Id(Long sessionId, Long cellId);
+    /** The "already answered" check: a cell is locked once (and only once) it has a CORRECT answer - any number of prior incorrect attempts don't count (see V27). */
+    boolean existsBySession_IdAndCell_IdAndCorrectTrue(Long sessionId, Long cellId);
 
     boolean existsBySession_IdAndPlayer_Id(Long sessionId, Long playerId);
 
-    long countBySession_Id(Long sessionId);
+    /** Cells resolved (not cells attempted) - a cell can have many incorrect attempts but at most one correct row (V27), so this equals "distinct cells correctly answered". */
+    long countBySession_IdAndCorrectTrue(Long sessionId);
 }

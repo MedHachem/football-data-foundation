@@ -1,0 +1,50 @@
+<div class="results bg-pattern">
+  <div class="results__content">
+    @if (store.result(); as result) {
+      <app-card [pattern]="true">
+        <div class="results__status-row">
+          <app-badge [tone]="result.sessionStatus === 'COMPLETED' ? 'success' : 'accent'">
+            {{ result.sessionStatus === 'COMPLETED' ? 'Board Complete' : 'Time\'s Up' }}
+          </app-badge>
+        </div>
+        <p class="results__score">{{ result.totalScore }} <span>pts</span></p>
+
+        <div class="stat-row">
+          <div class="stat stat--success">
+            <strong>{{ result.correctCount }}</strong>
+            <small>Correct</small>
+          </div>
+          <div class="stat stat--danger">
+            <strong>{{ result.totalCells - result.correctCount }}</strong>
+            <small>Incorrect</small>
+          </div>
+          @if (result.durationSeconds !== null) {
+            <div class="stat">
+              <strong>{{ result.durationSeconds }}s</strong>
+              <small>Time Taken</small>
+            </div>
+          }
+        </div>
+
+        <div class="results__actions">
+          <app-button variant="ghost" (pressed)="viewBoard()">View Board</app-button>
+          <app-button variant="primary" (pressed)="goHome()">Home</app-button>
+        </div>
+      </app-card>
+    } @else if (!hasActiveSession()) {
+      <app-card>
+        <h2>No result to show</h2>
+        <p>Play today's challenge first to see your results here.</p>
+        <app-button variant="primary" (pressed)="goHome()">Go to Today's Challenge</app-button>
+      </app-card>
+    } @else if (store.error()) {
+      <app-card>
+        <h2>Could not load your results</h2>
+        <p>{{ store.error()?.message }}</p>
+        <app-button variant="ghost" (pressed)="goHome()">Back Home</app-button>
+      </app-card>
+    } @else {
+      <p class="results__status">Loading your results...</p>
+    }
+  </div>
+</div>

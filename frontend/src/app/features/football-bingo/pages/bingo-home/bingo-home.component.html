@@ -1,0 +1,55 @@
+<div class="home bg-pattern">
+  <div class="home__content">
+    <app-badge tone="accent">Daily Challenge</app-badge>
+    <h1 class="home__title">Football Bingo</h1>
+    <p class="home__tagline">Name a real player for every square. 16 cells, one board a day.</p>
+
+    <app-card>
+      @if (store.challenge(); as challenge) {
+        <h2>Today's Challenge</h2>
+        <p class="home__meta">{{ challenge.challengeDate }} &middot; {{ challenge.totalCells }} cells</p>
+
+        <div class="rules-list">
+          <div class="rule">
+            <span class="rule__num">1</span>
+            <p>Tap a cell to search for a player matching its criterion.</p>
+          </div>
+          <div class="rule">
+            <span class="rule__num">2</span>
+            <p>Only verified players count in the official daily challenge.</p>
+          </div>
+          <div class="rule">
+            <span class="rule__num">3</span>
+            <p>Each player can only be used once per board.</p>
+          </div>
+          <div class="rule">
+            <span class="rule__num">4</span>
+            <p>You can skip a cell and come back to it later.</p>
+          </div>
+        </div>
+
+        <app-button variant="primary" (pressed)="startGame()">Start Game</app-button>
+      } @else if (store.error()) {
+        <p class="home__error">Could not load today's challenge. {{ store.error()?.message }}</p>
+      } @else {
+        <p>Loading today's challenge...</p>
+      }
+    </app-card>
+
+    @if (store.recentHistory(); as history) {
+      @if (history.length > 0) {
+        <app-card>
+          <h2>Previous Game</h2>
+          @for (entry of history; track entry.sessionId) {
+            <div class="home__history-row">
+              <span>{{ entry.challengeDate }}</span>
+              <app-badge [tone]="entry.correctCount === entry.totalCells ? 'success' : 'neutral'">
+                {{ entry.totalScore }} pts &middot; {{ entry.correctCount }}/{{ entry.totalCells }}
+              </app-badge>
+            </div>
+          }
+        </app-card>
+      }
+    }
+  </div>
+</div>
